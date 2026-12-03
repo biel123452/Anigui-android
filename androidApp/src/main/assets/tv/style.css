@@ -1,0 +1,28 @@
+:root{color-scheme:dark;--ink:#f1f0ff;--muted:#b8b9d3;--accent:#bebaFF;--line:#363750;--card:#17182a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#27254c,#0c0d17 65%);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
+main{width:92%;max-width:1060px;margin:0 auto;padding:2rem 0 1.5rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.25rem}
+.brand{font-size:1.5rem;font-weight:800;letter-spacing:.02em}
+.mark,.badge{border-radius:999px;padding:.25rem .65rem;font-size:.85rem}
+.mark{background:#30305a;color:#ddd9ff;margin-left:.15rem}
+.badge{border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#91ecc6;margin-right:.3rem}
+section{border:1px solid var(--line);border-radius:1.2rem;overflow:hidden;background:var(--card);box-shadow:0 1rem 3rem #080912a0}
+.stage{background:#090911}
+video{width:100%;aspect-ratio:16/9;max-height:64vh;display:block;object-fit:contain}
+.details{padding:1rem 1.5rem 1.4rem}
+.eyebrow{color:var(--accent);font-size:.75rem;font-weight:750;letter-spacing:.13em;margin:0}
+h1{font-size:clamp(1.4rem,4vw,2.4rem);line-height:1.2;margin:.2rem 0;overflow-wrap:anywhere}
+#state,footer{color:var(--muted)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+button,.actions a{font:inherit;font-weight:650;border-radius:.7rem;padding:.55rem 1rem}
+button{border:1px solid transparent;background:var(--accent);color:#1c1950;cursor:pointer}
+button:disabled{opacity:.48;cursor:default}
+#mp4{border-color:var(--line);background:#282941;color:var(--ink)}
+a{color:var(--accent)}
+a:focus,button:focus,video:focus{outline:3px solid #95efd5;outline-offset:3px}
+progress{width:100%;accent-color:var(--accent);margin-bottom:.8rem}
+footer{text-align:center;margin-top:.8rem;font-size:.85rem}
+@media(max-width:540px){main{width:94%;padding-top:.85rem}.details{padding:1rem}.badge{font-size:.75rem}}

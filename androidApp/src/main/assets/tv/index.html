@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AniGUI · Estúdio de TV</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="hls.min.js"></script>
+  <script defer src="tv.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand">AniGUI <span class="mark">TV</span></span>
+      <span class="badge"><span class="dot"></span> Rede local</span>
+    </header>
+    <section aria-labelledby="title">
+      <div class="stage">
+        <video id="video" controls playsinline preload="metadata" aria-label="Vídeo do AniGUI"></video>
+      </div>
+      <div class="details">
+        <p class="eyebrow">DIRETO DO SEU CELULAR</p>
+        <h1 id="title">Estúdio de TV</h1>
+        <p id="state" role="status">Conectando ao AniGUI…</p>
+        <progress id="progress" max="100" value="0" hidden aria-label="Progresso da conversão"></progress>
+        <div class="actions">
+          <button type="button" id="play" disabled>Reproduzir</button>
+          <button type="button" id="alternate" hidden>Tentar outro player ao vivo</button>
+          <button type="button" id="mp4" hidden>Usar MP4 pronto</button>
+          <a id="file" href="original" hidden>Abrir arquivo original</a>
+          <a id="download" href="video.mp4" download="AniGUI-TV.mp4" hidden>Baixar MP4</a>
+        </div>
+      </div>
+    </section>
+    <footer>O celular precisa continuar conectado ao mesmo Wi-Fi.</footer>
+  </main>
+</body>
+</html>
