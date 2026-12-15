@@ -1,10 +1,12 @@
 <!-- coderabbit-ai-generated:v1 -->
 
-<!-- coderabbit-ai-generated-section:v1:ad5f4222c96215f3480c5218d8fd23d45be3a81fddd18f634110cd221f52f76a -->
+<!-- coderabbit-ai-generated-section:v1:17b4ab8d0db556f6adbfdbd72085fcb5b9f9c25b766ac2e37b183b17a1672f1b -->
 
-# AniGUI para Android
+# LumeTela para Android
 
-Cliente Android independente em Kotlin, Jetpack Compose e Material 3. A base é o código-fonte do AniGUI Android 1.1.0 compartilhado no Manus. A versão 1.2.0 incorpora os recursos do protótipo AniGUI Web.
+LumeTela é um aplicativo Android em Kotlin e Jetpack Compose para organizar sua lista de animes, reproduzir vídeos e transmitir para a TV. A mudança de nome e ícone preserva os dados quando a instalação é atualizada com o mesmo pacote e assinatura.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated:v1 -->
 
@@ -13,7 +15,13 @@ Cliente Android independente em Kotlin, Jetpack Compose e Material 3. A base é 
 - **Catálogo e Minha Lista:** busca, filtros, sinopses, episódios, status e progresso salvo no dispositivo. O catálogo público apresenta recomendações; os vídeos vêm do Acervo ou da ponte configurada.
 
 <!-- /coderabbit-ai-generated:v1 -->
-- **Acervo:** login Discord, busca e favoritos do Anitsu, com sessão cifrada pelo Android Keystore. Os downloads do Android podem ser reproduzidos offline ou removidos pela tela Downloads.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:763ddece664254b355006db2860a09529b3c6ecdda9c327b669cd909773d2b93 -->
+
+- **Acervo:** login Discord, busca e favoritos do Anitsu, com sessão cifrada pelo Android Keystore. Os downloads do Android podem ser reproduzidos offline ou removidos pela tela Downloads. Se o login informar que não conseguiu conectar ao serviço, tente novamente em outra rede (por exemplo, dados móveis). O Catálogo e a Minha Lista continuam disponíveis.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - **Playlists:** crie filas com episódios, arquivos do Anitsu ou URLs HTTPS. Importe e exporte M3U/M3U8 pelo seletor de arquivos. A exportação inclui somente links reproduzíveis sem a sessão do Anitsu.
 - **Player:** MP4 e outros formatos compatíveis, HLS, velocidade, anterior/próximo, avanço de 85 segundos, teatro, tela cheia, faixas de áudio e legendas quando disponíveis. Players externos podem abrir URLs públicas e arquivos locais. Para um vídeo autenticado, baixe o arquivo primeiro.
 <!-- coderabbit-ai-generated:v1 -->
@@ -82,20 +90,156 @@ O painel **Continue assistindo** substitui a antiga seleção de demonstrações
 
 <!-- /coderabbit-ai-generated:v1 -->
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7c9a66b5c4a2ba70164f1971f647f0df10146e84d317eaa2c86fdf3172288f40 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:51f09acbff24765c64c8252be97b09c37e32e7a07e2a33dc814885cb7866419c -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:6cb50b2535e24fe221d5f149a60b9c408101cf91b9c9d19036321850bb628b18 -->
+
+## Real-Debrid
+
+A aba **Debrid** conecta uma conta Real-Debrid por API Token privado. Obtenha o token na página oficial indicada pelo aplicativo; ele é criptografado no aparelho com o Android Keystore. **Sair** remove o token localmente, sem excluir os arquivos da conta.
+
+A biblioteca mostra torrents e downloads da conta, com busca nos itens carregados e paginação. Use **+ Magnet** para adicionar um magnet, selecione os arquivos e acompanhe o preparo. Use **Abrir link** para solicitar ao Real-Debrid um link direto de um arquivo hospedado. Para assistir, abra um vídeo pronto e escolha **No celular** ou **Na TV**. O serviço pode exigir uma assinatura ativa, e formatos incompatíveis com o aparelho podem precisar de conversão.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:997e88d3a0c9fc544239b5f2a9fd78b25c8f4629cdcdc1af5e75b8408b3c1727 -->
+
+Em **Minha nuvem**, a aba mostra a biblioteca da conta Real-Debrid. Em **Descobrir**, consulte as coleções públicas do [Cinemeta](https://v3-cinemeta.strem.io/manifest.json), com busca, fichas e temporadas.
+
+Para assistir de **Descobrir**:
+
+1. Na [configuração oficial do Torrentio](https://torrentio.strem.fun/), selecione **Real-Debrid**, informe a chave e copie o link de instalação.
+2. No LumeTela, abra **Debrid → Descobrir → Configurar** e cole o link completo. Ele contém a chave: mantenha-o privado. A configuração é armazenada com criptografia e pode ser removida pelo botão **Torrentio**.
+3. Abra um filme ou episódio, escolha uma fonte pronta do Real-Debrid e toque em **Escolher onde assistir → Na TV**. O Estúdio de TV recebe o endereço do vídeo e oferece Site local e DLNA conforme o perfil selecionado.
+
+As coleções são públicas; a integração não sincroniza contas ou bibliotecas do Stremio. Use fontes de conteúdo que você tem direito de reproduzir.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
 ## Estúdio de TV
 
-1. Coloque a TV e o celular no mesmo Wi-Fi. Escolha um vídeo e toque em **No celular** ou **Na TV**. Para escolher um arquivo do aparelho, use **Mais → Estúdio de TV**.
-2. Escolha **Leve (até 720p)**, **Equilibrado (até 1080p)**, **Alta qualidade (resolução da fonte)**, **Personalizado** ou **Original**.
-3. Se for converter, escolha a faixa de áudio e uma legenda embutida ou em arquivo ASS, SSA, SRT ou VTT. É possível ajustar resolução, taxa de vídeo, limite de quadros e taxa de áudio, e pedir uma cópia MP4.
-4. Inicie e digite no navegador da TV o endereço que aparece no celular, como `http://192.168.1.42:8766`. Use o mesmo endereço nas próximas sessões enquanto o IP do celular na rede não mudar. O modo HLS publica trechos de aproximadamente dois segundos durante a conversão; ao terminar, o app confere se a transmissão cobre a duração do vídeo e a página passa a oferecer a lista completa. Use **Baixar MP4** para guardar uma cópia, se solicitada. **Encerrar sessão de TV** fecha o link e apaga os arquivos temporários.
+<!-- /coderabbit-ai-generated:v1 -->
 
-O modo **Original** envia o arquivo sem alterar seus bytes e requer que a TV suporte seus codecs. Gravar a legenda nos pixels exige recodificar, mesmo na resolução da fonte. O perfil **Alta qualidade** usa até 60 fps, taxa de vídeo de 15 Mb/s e mantém a resolução quando o encoder aceita. O perfil de conversão usa o encoder H.264 do Android e produz áudio AAC estéreo quando selecionado. Se escolher **Gravar na imagem**, uma legenda de texto embutida pode exigir a leitura inicial de todo o arquivo para preservar a formatação; a conversão segue numa única sessão, sem a emenda após seis segundos. Usar uma legenda separada ou um vídeo já baixado reduz o trabalho da rede. A velocidade de conversão depende do aparelho e do vídeo. O Estúdio exige Android de 64 bits e um Wi-Fi IPv4 privado; a navegação normal do app continua disponível nas variantes de 32 bits.
+1. Coloque a TV e o celular no mesmo Wi-Fi. Escolha um vídeo e toque em **Na TV** ou abra **Mais → Estúdio de TV** para selecionar um arquivo do aparelho.
+2. Escolha **Site local** ou **DLNA** e selecione um perfil. Nos perfis de conversão você pode escolher o áudio, uma legenda e a qualidade.
+3. Toque em **Encerrar sessão de TV** ao terminar. Isso tira o vídeo da rede e apaga os arquivos temporários.
 
-Para começar mais cedo com uma faixa de texto embutida, escolha **Legenda na TV**. O vídeo e a legenda em WebVTT são publicados à medida que são convertidos, sem ler a faixa inteira antes de começar. O navegador desenha a legenda: fontes, efeitos e desenhos de ASS podem não aparecer, e uma cópia MP4 gerada nesse modo sai sem legenda. Faixas de imagem, como PGS, usam o modo que grava na imagem.
+<!-- coderabbit-ai-generated:v1 -->
 
-Para verificar a nuvem sem login, use **Mais → Estúdio de TV → Testar com vídeo da nuvem**. O teste abre o [trailer público de Sintel](https://media.w3.org/2010/05/sintel/trailer.mp4), da Blender Foundation. Quando a origem aceita pedidos de trechos, o telefone lê o arquivo conforme a conversão avança, e a TV recebe apenas a saída local. Se a origem exige baixar o arquivo inteiro, o AniGUI faz uma cópia temporária antes de converter; essa cópia é limitada pelo espaço livre e pelo teto de cache da sessão.
+<!-- coderabbit-ai-generated-section:v1:a70cb61efa748b155c20c6e7d35f174301d7c4d122f7d3d1931efb49c9f5f16a -->
 
-A TV acessa o servidor HTTP pelo IP do celular na porta 8766. Qualquer aparelho na mesma rede pode abrir a sessão enquanto ela estiver ativa; use uma rede de confiança e encerre a transmissão ao terminar. A transmissão funciona pelo navegador e não usa descoberta DLNA. A Samsung S90C e codecs em aparelhos físicos ainda precisam de validação. Se a transmissão falhar e houver outro player ao vivo disponível, a página oferece a opção de trocar. O botão **Usar MP4 pronto** continua disponível após a conversão, se a cópia tiver sido ativada.
+| Modo | Onde abrir | Quando começa |
+| --- | --- | --- |
+| **Site local** | Navegador da TV, no endereço do celular (por exemplo, `http://192.168.1.42:8766`) | O vídeo pode começar enquanto o celular converte; o endereço é o mesmo enquanto o IP não mudar. |
+| **DLNA** | Menu de fontes, mídia ou rede da TV. Selecione **LumeTela TV** e depois o vídeo. | O original vai direto após a leitura da fonte. Nos perfis de conversão, a TV recebe vídeo assim que os primeiros trechos são gerados. |
+
+Em **DLNA**, o LumeTela disponibiliza somente o vídeo selecionado. A reprodução é iniciada na TV. O perfil **Leve** envia H.264 até 720p em um fluxo MPEG-TS, com AAC estéreo quando houver áudio. A legenda escolhida é gravada na imagem; faixas com muitos efeitos podem atrasar o início. A TV precisa aceitar MPEG-TS contínuo por DLNA. O fluxo convertido via DLNA reproduz em sequência, sem avanço ou retrocesso. Se **LumeTela TV** não aparecer, atualize a lista na TV e confira se o Wi-Fi permite comunicação entre os aparelhos.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fe47df2c0839857ff7425136e94a15b39912591396905c7a11dfd22773cf7aad -->
+
+O modo **Original** envia o arquivo sem alterar seus bytes e requer que a TV suporte seus codecs. Gravar a legenda nos pixels exige recodificar, mesmo na resolução da fonte. O perfil **Alta qualidade** usa taxa de vídeo de 15 Mb/s e mantém a resolução quando o encoder aceita. O perfil de conversão usa o encoder H.264 do Android e produz áudio AAC estéreo quando selecionado. Se escolher **Gravar na imagem**, uma legenda de texto embutida pode exigir a leitura inicial de todo o arquivo para preservar a formatação; a conversão segue numa única sessão, sem a emenda após seis segundos. Usar uma legenda separada ou um vídeo já baixado reduz o trabalho da rede. A velocidade de conversão depende do aparelho e do vídeo. O Estúdio exige Android de 64 bits e um Wi-Fi IPv4 privado; a navegação normal do app continua disponível nas variantes de 32 bits.
+
+**Igual à fonte** mantém os tempos dos quadros na recodificação sem forçar uma taxa inteira. Nos perfis H.264, selecione um limite de FPS se precisar reduzir o trabalho da TV. O H.264 continua compatível com 8 bits; uma fonte HDR pode ser adaptada para SDR.
+
+**Preservar vídeo** copia a faixa H.264 ou HEVC sem recodificar (incluindo 10 bits e a sinalização HDR da faixa, quando presentes). O áudio pode ser convertido. Pelo Site local, legendas de texto embutidas podem aparecer como WebVTT. Esse modo não grava a legenda nos pixels e requer que o receptor suporte o codec original. Para Dolby Vision e preservação integral do arquivo com seus metadados, use **Original**.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:40f9fc4218e7020d0ead73e289d9a234d7322a3821b5f3c4d3921b2c9424d4e9 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:930854b6017b1f81dc6805e1965afb04b777e1cdda85ca25d6350d0fc790ec58 -->
+
+No **Site local**, **Legenda na TV** mostra a faixa de texto em WebVTT conforme o vídeo é convertido. É a opção rápida padrão para texto embutido; alguns efeitos ASS não aparecem nesse modo. **Gravar na imagem** mantém os efeitos ASS: primeiro o celular extrai somente a faixa selecionada e suas fontes para um arquivo temporário, depois grava a legenda enquanto converte o vídeo. A preparação mostra a quantidade de dados lidos da origem e o tempo decorrido. Uma legenda separada ASS, SSA, SRT ou VTT dispensa a leitura prévia do vídeo. Faixas de imagem, como PGS, são gravadas durante a conversão.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:5cb84b8bb1852049b54b25cb0f8c6c4522285f4ad56c85306edb3fe9fb02487a -->
+
+No modo que preserva a formatação da legenda de texto embutida, o celular baixa uma cópia temporária do original. A extração da legenda e a recodificação leem a mesma cópia local; ela é apagada quando a conversão termina ou a sessão é encerrada.
+
+Para ativar **Gravar aos poucos (experimental)**, selecione uma faixa de texto embutida. No Site local, escolha também **Gravar na imagem**. A opção grava texto simples no Site local e no DLNA, com fontes e efeitos ASS simplificados. Os leitores de vídeo e legenda compartilham os trechos recebidos da origem em um cache temporário com limite de espaço. Trechos removidos para liberar espaço podem ser requisitados novamente. Se o servidor não aceitar leitura por trechos, o app prepara a cópia local primeiro.
+
+Em **Detalhes da conversão**, acompanhe as taxas de recebimento da nuvem, leitura e gravação local. São taxas observadas durante a sessão; variam conforme o aplicativo precisa ler ou gravar e podem ficar momentaneamente em zero. A saída de vídeo usa H.264 via MediaCodec; a decodificação, as legendas e os filtros ainda podem usar CPU. Se o MediaCodec rejeitar o formato de pixels inicial antes da transmissão, o app tenta NV12 com a mesma legenda e cadência. Fontes HDR PQ/HLG são convertidas para SDR BT.709 no perfil com recodificação; para manter o HDR original, use um perfil sem recodificação.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7479ae892ad704ccbb094d57b1ae13b5c8b12b6ee5f8467f1f7cd94ea45c3fa7 -->
+
+Desative **Guardar conversão para salvar depois** para manter todos os trechos temporariamente durante a sessão, sem criar arquivo final ou registro no Histórico. Isso permite voltar ao início e reconectar, mas pode precisar de espaço para a transmissão completa. Ao encerrar a sessão, os trechos são excluídos. Uma origem sem leitura por trechos ainda exige a cópia temporária antes de transmitir.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+No **DLNA**, o LumeTela anuncia o servidor à TV durante a preparação e renova o anúncio quando os primeiros trechos ficam prontos. Consulte a contagem de buscas respondidas no celular, atualize a lista de fontes da TV e verifique se a rede não isola dispositivos.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:32193656137b18f64c02c6f2e879918fcdd315ec5f35ac7c9315360521f00cb2 -->
+
+Use **Abrir vídeo por link** para uma URL HTTPS direta de um arquivo (por exemplo, MP4 ou MKV). Links de visualização de serviços como YouTube não são arquivos diretos. Para testar sem login, use **Testar com vídeo da nuvem**, que abre o [trailer público de Sintel](https://media.w3.org/2010/05/sintel/trailer.mp4) da Blender Foundation. Se a origem aceitar leitura por trechos, o celular lê conforme precisa. Caso contrário, ele faz uma cópia temporária, limitada pelo espaço livre e pelo teto da sessão.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:4df179614c59301c545afb1b4f7620583d81ab97abcaf4ddb3d438684e7225b1 -->
+
+Antes de iniciar, **Resumo antes de iniciar** compara a fonte, a transmissão e o arquivo salvo. A transmissão ao vivo usa H.264 e AAC estéreo. Para o arquivo, escolha áudio AAC, AC-3, FLAC ou o mesmo formato da fonte, além do número de canais e do bitrate. Com formato, canais e bitrate da fonte selecionados, o áudio pode ser copiado sem recodificar; as combinações dependem do formato de arquivo. A taxa escolhida na recodificação é um alvo e não garante qualidade idêntica. FLAC é sem perda e não usa bitrate fixo.
+
+Escolha **MP4**, **MKV** ou **MPEG-TS** para salvar. MP4 costuma funcionar em mais aparelhos; MKV aceita mais formatos de áudio; MPEG-TS pode ter mais sobrecarga. O bitrate e a duração determinam a maior parte do tamanho: reduzir o bitrate geralmente reduz o arquivo; FLAC e áudio com mais canais podem ocupar mais espaço. A estimativa no resumo não inclui toda a sobrecarga.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:4aba6b4e2bb94b27dd5544b888634f068fe776c840e053f8b4838d1370ba2556 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:46a97e380bcede897c227dacb20db7c995731a501e695463d6c57205caa75c73 -->
+
+Ao aparecer **Conversão concluída**, toque em **Salvar em…** para escolher a pasta e o nome no seletor do Android, ou exclua a conversão. A aba **Histórico** mantém o resultado no celular até você decidir, mesmo após encerrar a sessão. Excluir apaga a cópia convertida e mantém o original intacto. Legendas gravadas na imagem acompanham o arquivo; o texto exibido só pelo navegador não acompanha.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f49e2627e0148c104fafb5290b61fadfccaed780d800715050787e926e8c547a -->
+
+Em **Estúdio de TV → Onde salvar**, selecione uma subpasta do cartão SD **antes de abrir o vídeo**. O aplicativo usa uma área própria no cartão para os trechos e o original temporário, além da pasta escolhida para o arquivo final. O Histórico mantém a localização de cada conversão pendente; reconecte o mesmo cartão para salvar ou excluir seus arquivos. As cópias temporárias não têm mais o teto de 8 GiB: o espaço livre e a reserva de segurança continuam sendo conferidos. Para montar e exportar o arquivo pode ser necessário espaço para cópias adicionais. Cartões FAT32 limitam arquivos individuais a 4 GiB.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+Abra **Mostrar uso do celular** durante a conversão para ver CPU e RAM do processo e o nível da bateria do aparelho. O painel é opcional e usa amostras a cada cinco segundos; não atribui o consumo total de bateria ao app nem estima uso de GPU.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+Use uma rede de confiança: outros aparelhos no mesmo Wi-Fi podem acessar a sessão enquanto ela estiver ativa. No site, **Usar MP4 pronto** e **Baixar MP4** ficam disponíveis ao terminar a conversão se você ativou a cópia.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 O motor de transcodificação usa [FFmpegKit Video 8.1.9, LGPL](https://github.com/ffmpegkit-maintained/ffmpeg/blob/main/docs/CORRESPONDING-SOURCE.md) e a página local inclui [hls.js 1.7.4, Apache 2.0](https://github.com/video-dev/hls.js/tree/v1.7.4). A licença do hls.js acompanha os arquivos da página.
 
@@ -107,7 +251,17 @@ Requer JDK 17 e Android SDK Platform 36. Use o Gradle Wrapper do projeto:
 ANIGUI_TEST_FFMPEG=/usr/bin/ffmpeg ./gradlew :androidApp:testDebugUnitTest :androidApp:lintDebug :androidApp:assemblePreview
 ```
 
-O teste de mídia usa FFmpeg no computador quando `ANIGUI_TEST_FFMPEG` é definido. Os APKs de teste assinados ficam em `androidApp/build/outputs/apk/preview/`; escolha `arm64-v8a` para a maioria dos celulares. A variante preview instala junto da versão de produção e pode atualizar a variante debug se ambas usarem a mesma chave de teste. Para detalhes do Discord e da versão original, veja [a documentação do Android 1.1.0](androidApp/README.md).
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:64dfc7df1ae98ae63ce964677fa21f2f624f33b94fb9d6f3247416aa7ba27ec9 -->
+
+O teste de mídia usa FFmpeg no computador quando `ANIGUI_TEST_FFMPEG` é definido. Os APKs de teste assinados ficam em `androidApp/build/outputs/apk/preview/`; escolha `arm64-v8a` para a maioria dos celulares.
+
+A edição Preview atualiza o LumeTela 2.3.0 e posteriores, com o mesmo pacote `moe.twicestans.anigui.android.tv23` e a mesma chave de assinatura. Em outro ambiente, aponte `LUMETELA_UPDATE_KEYSTORE` para a cópia privada da chave original. Se o alias e as senhas da cópia forem diferentes dos padrões do keystore de teste, use `LUMETELA_UPDATE_KEY_ALIAS`, `LUMETELA_UPDATE_STORE_PASSWORD` e `LUMETELA_UPDATE_KEY_PASSWORD`. Guarde uma cópia privada da chave fora do repositório. A build Preview recusa certificados diferentes para evitar APKs que não instalem como atualização. A variante `debug` continua disponível para desenvolvimento local.
+
+Para detalhes do Discord e da versão original, veja [a documentação do Android 1.1.0](androidApp/README.md).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

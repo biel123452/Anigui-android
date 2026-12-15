@@ -62,3 +62,28 @@ internal fun tvDurationLabel(ms: Long): String {
     val seconds = ms / 1_000
     return "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
 }
+
+
+internal fun tvFirstSegment(directory: File): Int? {
+    val playlist = File(directory, "live.m3u8")
+    if (!playlist.isFile) return null
+    return playlist.useLines { lines ->
+        lines.firstOrNull { tvPart.matches(it.trim()) }?.trim()?.substring(5, 11)?.toIntOrNull()
+    }
+}
+
+internal fun tvLiveResult(directory: File, rolling: Boolean, encodedMs: Long): TvPlaylistResult {
+    val window = tvReadPlaylist(directory)
+    return if (rolling && window.sealed) window.copy(durationMs = maxOf(window.durationMs, encodedMs)) else window
+}
+
+/** FFmpeg versions differ in whether deleting old video segments also drops their WebVTT sidecars. */
+internal fun tvPruneLiveCaptions(directory: File) {
+    val first = tvFirstSegment(directory) ?: return
+    val cutoff = first - TvLiveGrace
+    if (cutoff <= 0) return
+    directory.listFiles()?.forEach { file ->
+        if (file.name.startsWith("live") && file.name.endsWith(".vtt") &&
+            (file.name.removePrefix("live").removeSuffix(".vtt").toIntOrNull() ?: cutoff) < cutoff) file.delete()
+    }
+}

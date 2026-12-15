@@ -2,8 +2,10 @@
 
 package moe.twicestans.anigui.android.ui
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -109,7 +111,7 @@ private fun CatalogHero(title: String?, onFeatured: () -> Unit) {
                 0f to heroBase, .44f to heroBase.copy(alpha = .96f), 1f to heroBase.copy(alpha = .18f)
             )))
             Column(Modifier.padding(horizontal = 20.dp, vertical = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("ANI EDITORIAL  /  01", color = heroAccent,
+                Text("LUMETELA  /  PARA VOCÊ", color = heroAccent,
                     style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.5.sp), fontWeight = FontWeight.Bold)
                 Text("Sua próxima\nsessão.", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.Black)
@@ -129,9 +131,11 @@ private fun CatalogHero(title: String?, onFeatured: () -> Unit) {
 
 @Composable
 private fun CatalogShortcut(title: String, subtitle: String, number: String, modifier: Modifier = Modifier, click: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
     OutlinedCard(
-        onClick = click, modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        onClick = click, modifier = modifier.fillMaxWidth().lumePress(interaction), interactionSource = interaction,
+        shape = RoundedCornerShape(topStart = 26.dp, topEnd = 14.dp, bottomEnd = 26.dp, bottomStart = 14.dp),
+        colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = .56f)),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {

@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.LumeTelaTv" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">#C6BAFF</item>
+        <item name="android:navigationBarColor">#12121B</item>
+        <item name="android:statusBarColor">#12121B</item>
+    </style>
+</resources>

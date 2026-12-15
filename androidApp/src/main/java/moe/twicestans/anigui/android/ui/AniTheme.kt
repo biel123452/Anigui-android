@@ -3,11 +3,17 @@ package moe.twicestans.anigui.android.ui
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 
@@ -24,17 +30,17 @@ private val lightScheme = lightColorScheme(
     onTertiary = Color.White,
     tertiaryContainer = Color(0xFFFFE0D5),
     onTertiaryContainer = Color(0xFF40160F),
-    background = Color(0xFFF7F3EE),
+    background = Color(0xFFF9F4F1),
     onBackground = Color(0xFF24202B),
-    surface = Color(0xFFFFFDFB),
+    surface = Color(0xFFFFFBFF),
     onSurface = Color(0xFF24202B),
     surfaceVariant = Color(0xFFEEE6E3),
     onSurfaceVariant = Color(0xFF554D59),
     outline = Color(0xFF776D7A),
     outlineVariant = Color(0xFFE2D9D8),
     surfaceContainerLow = Color(0xFFFFF9F4),
-    surfaceContainer = Color(0xFFF2EBE6),
-    surfaceContainerHigh = Color(0xFFEBE1DE),
+    surfaceContainer = Color(0xFFF2EAF0),
+    surfaceContainerHigh = Color(0xFFEBE1E9),
     error = Color(0xFFB3261E)
 )
 
@@ -51,7 +57,7 @@ private val darkScheme = darkColorScheme(
     onTertiary = Color(0xFF552317),
     tertiaryContainer = Color(0xFF673429),
     onTertiaryContainer = Color(0xFFFFE0D5),
-    background = Color(0xFF15121A),
+    background = Color(0xFF15121C),
     onBackground = Color(0xFFF7EFFF),
     surface = Color(0xFF1E1924),
     onSurface = Color(0xFFF7EFFF),
@@ -60,8 +66,8 @@ private val darkScheme = darkColorScheme(
     outline = Color(0xFF9B899F),
     outlineVariant = Color(0xFF423646),
     surfaceContainerLow = Color(0xFF211A26),
-    surfaceContainer = Color(0xFF271F2B),
-    surfaceContainerHigh = Color(0xFF332838),
+    surfaceContainer = Color(0xFF292333),
+    surfaceContainerHigh = Color(0xFF382F40),
     error = Color(0xFFFFB4AB)
 )
 
@@ -75,13 +81,16 @@ internal val accents = mapOf(
     "amber" to ("Âmbar" to Color(0xFFF59E0B))
 )
 
-@Composable
-internal fun AniTheme(mode: String, accent: String, content: @Composable () -> Unit) {
-    val dark = when (mode) {
-        "dark", "amoled" -> true
-        "light" -> false
-        else -> isSystemInDarkTheme()
-    }
+internal val LocalAniDark = staticCompositionLocalOf { false }
+
+internal fun aniIsDark(mode: String, systemDark: Boolean): Boolean = when (mode) {
+    "dark", "amoled" -> true
+    "light" -> false
+    else -> systemDark
+}
+
+internal fun aniColorScheme(mode: String, accent: String, systemDark: Boolean): ColorScheme {
+    val dark = aniIsDark(mode, systemDark)
     val swatch = (accents[accent] ?: accents.getValue("coral")).second
     val base = if (dark) darkScheme else lightScheme
     val tinted = if (dark) base.copy(
@@ -95,19 +104,35 @@ internal fun AniTheme(mode: String, accent: String, content: @Composable () -> U
         primaryContainer = lerp(swatch, Color.White, .78f),
         onPrimaryContainer = lerp(swatch, Color.Black, .83f)
     )
-    val scheme = if (mode == "amoled") tinted.copy(
+    return if (mode == "amoled") tinted.copy(
         background = Color.Black, surface = Color.Black, surfaceDim = Color.Black,
         surfaceContainerLowest = Color.Black, surfaceContainerLow = Color(0xFF08080A),
         surfaceContainer = Color(0xFF101014), surfaceContainerHigh = Color(0xFF17171B),
         surfaceContainerHighest = Color(0xFF202025), surfaceVariant = Color(0xFF17171B)
     ) else tinted
-    MaterialTheme(
-        colorScheme = scheme,
-        shapes = Shapes(
-            extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp),
-            medium = RoundedCornerShape(18.dp), large = RoundedCornerShape(24.dp),
-            extraLarge = RoundedCornerShape(30.dp)
-        ),
-        content = content
-    )
+}
+
+@Composable
+internal fun AniTheme(mode: String, accent: String, content: @Composable () -> Unit) {
+    val systemDark = isSystemInDarkTheme()
+    val scheme = aniColorScheme(mode, accent, systemDark)
+    CompositionLocalProvider(LocalAniDark provides aniIsDark(mode, systemDark)) {
+        MaterialTheme(
+            colorScheme = scheme,
+            typography = Typography().let { base -> base.copy(
+                headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.Black, letterSpacing = (-.7).sp),
+                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-.5).sp),
+                headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-.3).sp),
+                titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                labelLarge = base.labelLarge.copy(fontWeight = FontWeight.Bold)
+            ) },
+            shapes = Shapes(
+                extraSmall = RoundedCornerShape(10.dp), small = RoundedCornerShape(16.dp),
+                medium = RoundedCornerShape(22.dp), large = RoundedCornerShape(28.dp),
+                extraLarge = RoundedCornerShape(36.dp)
+            ),
+            content = content
+        )
+    }
 }

@@ -202,12 +202,12 @@ internal fun AboutScreen() {
     val refresh = LocalContext.current.getSystemService(android.view.WindowManager::class.java)
     @Suppress("DEPRECATION") val hz = refresh.defaultDisplay.refreshRate.toInt()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Sobre o AniGUI", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text("Sobre o LumeTela", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text("Cliente Android independente para organizar e reproduzir seu acervo.")
         Text("Catálogo local · Minha Lista · Playlists · Downloads · Media3 · Discord")
         Text("Android ${Build.VERSION.RELEASE} · Tela de $hz Hz")
         Text("Memória usada pelo app ao abrir esta tela: $heap MB (heap Java).")
-        Text("A demonstração é um vídeo de teste incluído no app. O AniGUI não distribui episódios.")
+        Text("A demonstração é um vídeo de teste incluído no app. O LumeTela não distribui episódios.")
     }
 }
 

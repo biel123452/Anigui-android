@@ -18,6 +18,27 @@ import java.util.concurrent.atomic.AtomicBoolean
 class TvStreamingTest {
     @get:Rule val temp = TemporaryFolder()
 
+    @Test fun siteWithoutVideoPublishesSessionButNoMediaRoutes() {
+        val session = "abcdefghijkl"
+        val state = TvState(TvPhase.Browsing, sessionId = session)
+        TvHttp(loopback, peerAllowed = { it.isLoopbackAddress }) { req ->
+            tvRoute(req, "/", "", state, "application/octet-stream",
+                { _, _ -> error("No original video") }, null) { "Estúdio".toByteArray() }
+        }.use { server ->
+            request(server, "/").useConnection { assertEquals("Estúdio", inputStream.bufferedReader().readText()) }
+            request(server, "/status").useConnection {
+                val status = org.json.JSONObject(inputStream.bufferedReader().readText())
+                assertEquals(session, status.getString("session"))
+                assertEquals("Browsing", status.getString("phase"))
+                assertFalse(status.getBoolean("ready"))
+                assertFalse(status.getBoolean("mp4"))
+            }
+            listOf("/original", "/media/$session/live.m3u8", "/media/$session/video.mp4").forEach { path ->
+                request(server, path).useConnection { assertEquals(404, responseCode) }
+            }
+        }
+    }
+
     @Test fun rangeRequestsCanSeekWithoutLeakingAdjacentBytes() {
         val source = temp.newFile("sample.mp4").apply { writeBytes(ByteArray(100) { it.toByte() }) }
         val prefix = "/tvTestKey/"
@@ -192,13 +213,18 @@ class TvStreamingTest {
         val first = folder.resolve("red.ass").apply { writeText(ass("0000FF")) }
         val second = folder.resolve("green.ass").apply { writeText(ass("00FF00")) }
         val source = folder.resolve("source.mkv")
+        val attachment = folder.resolve("attachment.bin").apply { writeText("attachment fixture") }
         ffmpeg(requireNotNull(ffmpeg), "-y", "-f", "lavfi", "-i", "color=c=black:s=320x180:r=24:d=9",
             "-i", first.path, "-i", second.path, "-map", "0:v", "-map", "1:s", "-map", "2:s",
-            "-c:v", "libx264", "-c:s", "ass", source.path)
+            "-c:v", "libx264", "-c:s", "ass", "-attach", attachment.path,
+            "-metadata:s:t:0", "mimetype=application/octet-stream", source.path)
         val out = temp.newFolder("encoded")
         TvHttp(loopback, peerAllowed = { true }) { req -> tvFile(req, source, "video/x-matroska") }.use { server ->
             val styled = opts.copy(subtitle = TvTrack(2, 1, "ASS", "ass"))
-            val args = tvTranscodeArgs("http://127.0.0.1:${server.port}/test/input", media, styled, out)
+            val url = "http://127.0.0.1:${server.port}/test/input"
+            val extracted = folder.resolve("selected.mkv")
+            ffmpeg(ffmpeg, *tvExtractSubtitleArgs(url, requireNotNull(styled.subtitle), extracted).toTypedArray())
+            val args = tvTranscodeArgs(url, media, styled.copy(sidecar = extracted.path), out)
                 .map { if (it == "h264_mediacodec") "libx264" else it }.toMutableList()
             args.add(args.indexOf("-i"), "-re")
             val (encoder, log) = runFfmpeg(ffmpeg, args)
@@ -237,6 +263,41 @@ class TvStreamingTest {
         val colors = bytes.asList().chunked(3)
         assertTrue(colors.count { (it[1].toInt() and 255) > 130 && (it[0].toInt() and 255) < 80 } > 1_000)
         assertTrue(colors.none { (it[0].toInt() and 255) > 160 && (it[1].toInt() and 255) < 65 })
+    }
+
+    @Test fun hdrBurnInPublishesHlsWithoutZscaleAndSupportsNv12() {
+        val binary = System.getenv("ANIGUI_TEST_FFMPEG")
+        assumeTrue("Set ANIGUI_TEST_FFMPEG to run this integration test", !binary.isNullOrBlank())
+        val ffmpeg = requireNotNull(binary)
+        val folder = temp.newFolder("hdr-burn")
+        val subtitle = folder.resolve("styled.ass").apply { writeText(ass("00FF00")) }
+        val source = folder.resolve("source.mkv")
+        ffmpeg(ffmpeg, "-y", "-f", "lavfi", "-i", "color=c=black:s=320x180:r=24000/1001:d=5",
+            "-i", subtitle.path, "-map", "0:v", "-map", "1:s", "-c:v", "libx264", "-pix_fmt", "yuv420p10le",
+            "-color_primaries", "bt2020", "-color_trc", "smpte2084", "-colorspace", "bt2020nc", "-c:s", "ass", source.path)
+        val out = temp.newFolder("hdr-hls")
+        TvHttp(loopback, peerAllowed = { true }) { req -> tvFile(req, source, "video/x-matroska") }.use { input ->
+            val url = "http://127.0.0.1:${input.port}/input"
+            val track = TvTrack(1, 0, "ASS", "ass")
+            val extracted = folder.resolve("captions.mkv")
+            ffmpeg(ffmpeg, *tvExtractSubtitleArgs(url, track, extracted).toTypedArray())
+            val args = tvTranscodeArgs(url, media.copy(fps = 24000.0 / 1001, hdrTransfer = "smpte2084"),
+                opts.copy(maxFps = 0, subtitle = track, sidecar = extracted.path), out,
+                encoderInput = TvEncoderInput.Semiplanar)
+            assertTrue(args.none { "zscale" in it })
+            assertEquals("nv12", args[args.indexOf("-pix_fmt") + 1])
+            ffmpeg(ffmpeg, *args.map { if (it == "h264_mediacodec") "libx264" else it }.toTypedArray())
+        }
+        assertTrue(tvReadPlaylist(out).isComplete(5_000))
+        val frame = folder.resolve("frame.rgb")
+        ffmpeg(ffmpeg, "-ss", "1", "-i", out.resolve("live.m3u8").path, "-frames:v", "1",
+            "-pix_fmt", "rgb24", "-f", "rawvideo", "-y", frame.path)
+        val bytes = frame.readBytes()
+        assertEquals(320 * 180 * 3, bytes.size)
+        val green = bytes.indices.step(3).count { i ->
+            (bytes[i + 1].toInt() and 255) > 130 && (bytes[i].toInt() and 255) < 80
+        }
+        assertTrue("The ASS styling should be visible in HLS pixels", green > 1_000)
     }
 
     @Test fun streamsSparseTextSubtitlesAndVideoTogetherBeforeEndOfInput() {
@@ -293,6 +354,52 @@ class TvStreamingTest {
     private val loopback get() = InetAddress.getByName("127.0.0.1")
     private val media get() = TvMedia(320, 180, 24.0, 9000, emptyList(), emptyList(), "video/x-matroska")
     private val opts get() = TvOptions(TvProfile.Light, 720, 2500, 30, 160, null, null, null, true)
+
+    @Test fun temporaryStreamingKeepsTheEntireSessionForSiteAndDlna() {
+        val binary = System.getenv("ANIGUI_TEST_FFMPEG")
+        assumeTrue("Set ANIGUI_TEST_FFMPEG", !binary.isNullOrBlank())
+        val ffmpeg = requireNotNull(binary)
+        val source = temp.root.resolve("source.mp4")
+        ffmpeg(ffmpeg, "-y", "-f", "lavfi", "-i", "testsrc2=s=96x64:r=24:d=12",
+            "-c:v", "libx264", source.path)
+        val out = temp.newFolder()
+        TvHttp(loopback, peerAllowed = { true }) { req -> tvFile(req, source, "video/mp4") }.use { input ->
+            val args = tvTranscodeArgs("http://127.0.0.1:${input.port}/input", media, opts.copy(keepRecording = false), out)
+                .map { if (it == "h264_mediacodec") "libx264" else it }
+            assertTrue(args.contains("event"))
+            assertFalse(args.any { it.contains("delete_segments") })
+            ffmpeg(ffmpeg, *args.toTypedArray())
+        }
+        assertTrue(out.resolve("part-000000.ts").exists())
+        assertTrue(out.resolve("live.m3u8").readText().contains("part-000000.ts"))
+        assertTrue(out.listFiles()!!.count { it.extension == "ts" } >= 5)
+        assertFalse(out.resolve(TvArchiveAudio).exists())
+        assertFalse(out.resolve("video.mp4").exists())
+        assertTrue(tvLiveResult(out, rolling = false, encodedMs = 12_000).isComplete(12_000))
+        assertFalse(tvLiveResult(out, rolling = false, encodedMs = 12_000).isComplete(60_000))
+        val live = TvDlnaLive(out, rolling = false)
+        assertTrue(live.available)
+        live.finish(true)
+        val first = out.resolve("part-000000.ts").readBytes()
+        live.serve(TvRequest(false, "/", null)).use { response ->
+            assertArrayEquals(first, response.body!!.readNBytes(first.size))
+        }
+    }
+
+    @Test fun subtitleProgressDoesNotDoubleCountRetriesOrSeeks() {
+        val progress = TvReadProgress()
+        fun consume(start: Long, end: Long) {
+            val data = ByteArray((end - start + 1).toInt())
+            progress.wrap(TvResponse(206, length = data.size.toLong(), range = "bytes $start-$end/100",
+                body = data.inputStream())).use { it.body!!.readBytes() }
+        }
+        consume(90, 99)
+        assertEquals(10, tvProgressPercent(progress.snapshot().bytes, progress.snapshot().total))
+        consume(0, 19)
+        consume(10, 20)
+        assertEquals(31, tvProgressPercent(progress.snapshot().bytes, progress.snapshot().total))
+        assertNull(tvProgressPercent(1, null))
+    }
 
     private fun request(server: TvHttp, path: String, range: String? = null, method: String = "GET") =
         (URI("http://127.0.0.1:${server.port}$path").toURL().openConnection() as HttpURLConnection).apply {

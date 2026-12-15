@@ -8,7 +8,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
 
-internal const val MaxTrackedEpisode = 5000
 
 internal data class WatchBookmark(val episode: Episode, val positionMs: Long)
 

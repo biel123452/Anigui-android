@@ -14,7 +14,15 @@ import java.io.IOException
 import java.net.InetAddress
 import java.util.concurrent.TimeUnit
 
-internal data class TvSelection(val title: String, val url: String, val cookie: String = "")
+internal interface TvCopyTarget {
+    fun open(): java.io.OutputStream
+    fun source(size: Long): TvSource
+    fun freeBytes(): Long? = null
+    fun delete()
+}
+
+internal typealias TvCopyTargetFactory = () -> TvCopyTarget
+
 
 internal interface TvSource {
     fun read(request: TvRequest, mediaType: String): TvResponse
@@ -63,6 +71,12 @@ internal class RemoteTvSource(
     private val client: OkHttpClient = OkHttpClient.Builder().connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS).followRedirects(false).followSslRedirects(false).build()
 ) : TvSource {
+    var rangeSize: Long? = null
+        private set
+    private var strongTag: String? = null
+    var meter: TvIoMeter? = null
+    private var temporary: TvCopyTarget? = null
+
     init {
         if (!upstream.isHttps || upstream.username.isNotEmpty() || upstream.password.isNotEmpty()) {
             throw IOException("Use um link direto HTTPS sem usuário e senha no endereço.")
@@ -73,64 +87,120 @@ internal class RemoteTvSource(
      * A successful one-byte GET confirms that FFmpeg can seek. For providers ignoring
      * Range, keep the same response and copy it once instead of repeatedly restarting it.
      */
-    suspend fun prepare(directory: File, cacheLimit: Long, minimumFree: Long, onCopy: () -> Unit): TvSource {
+    suspend fun prepare(directory: File, cacheLimit: Long, minimumFree: Long, targetFactory: TvCopyTargetFactory? = null, onCopy: (Long, Long?) -> Unit): TvSource {
         val response = try { fetch("bytes=0-0") } catch (_: IOException) {
             throw IOException("Não foi possível conectar à origem na nuvem. Verifique a internet e tente novamente.")
         }
         response.use {
-            val body = response.body ?: throw IOException("A origem na nuvem não enviou um arquivo.")
-            val contentType = body.contentType()
-            val looksLikePage = contentType?.let {
-                it.subtype in setOf("html", "xhtml+xml", "json") || it.subtype.endsWith("+json")
-            } ?: false
-            if (response.code in setOf(401, 403)) {
-                throw IOException("A origem recusou o acesso. Renove sua sessão no Acervo ou confira o link.")
+            validateMediaResponse(response)
+            if (response.code == 206) {
+                matchingRange(response, "bytes=0-0")?.let {
+                    rangeSize = it
+                    strongTag = response.header("ETag")?.takeIf { tag -> tag.startsWith('"') && tag.endsWith('"') }
+                    return this
+                }
             }
-            if (looksLikePage || !isIdentity(response)) {
-                throw IOException("O endereço não retornou o vídeo. Use um link direto HTTPS, como MP4 ou MKV.")
-            }
-            if (response.code == 206 && matchingRange(response, "bytes=0-0") != null) return this
-            if (response.code != 200) {
-                throw IOException("A origem não enviou um vídeo legível (HTTP ${response.code}). Confira o link ou baixe pelo Acervo.")
-            }
+            return copyToDisk(response, directory, cacheLimit, minimumFree, targetFactory, onCopy)
+        }
+    }
 
-            val limit = minOf(cacheLimit, directory.usableSpace - minimumFree)
-            val tooLarge = "Não há espaço para copiar este vídeo. Tente um arquivo menor ou um link que permita leitura por trechos."
-            val expected = body.contentLength()
-            val incomplete = "A cópia do vídeo da nuvem ficou incompleta. Tente novamente."
-            if (limit <= 0 || expected > limit) throw IOException(tooLarge)
-            onCopy()
-            val destination = File(directory, "cloud-input")
-            val context = currentCoroutineContext()
-            var copied = 0L
-            try {
-                body.byteStream().use { input ->
-                    destination.outputStream().use { output ->
-                        val buffer = ByteArray(64 * 1024)
-                        while (true) {
-                            context.ensureActive()
-                            val count = input.read(buffer)
-                            if (count < 0) break
-                            copied += count
-                            if (copied > limit) throw IOException(tooLarge)
-                            output.write(buffer, 0, count)
-                        }
-                    }
-                }
-                if (copied == 0L || (expected >= 0 && copied != expected)) {
-                    throw IOException(incomplete)
-                }
-            } catch (e: Exception) {
-                destination.delete()
-                if (e is IOException && e.message !in setOf(tooLarge, incomplete)) {
-                    throw IOException("A cópia do vídeo da nuvem foi interrompida. Verifique a conexão e o espaço no celular.")
-                }
-                throw e
-            }
-            return object : TvSource {
+    suspend fun downloadForConversion(
+        directory: File, cacheLimit: Long, minimumFree: Long, targetFactory: TvCopyTargetFactory? = null, onCopy: (Long, Long?) -> Unit
+    ): TvSource {
+        val response = try { fetch(null) } catch (_: IOException) {
+            throw IOException("Não foi possível baixar o original da nuvem. Confira a conexão e tente novamente.")
+        }
+        return response.use {
+            validateMediaResponse(it)
+            copyToDisk(it, directory, cacheLimit, minimumFree, targetFactory, onCopy)
+        }
+    }
+
+    private fun validateMediaResponse(response: Response) {
+        val body = response.body ?: throw IOException("A origem na nuvem não enviou um arquivo.")
+        val contentType = body.contentType()
+        val looksLikePage = contentType?.let {
+            it.subtype in setOf("html", "xhtml+xml", "json") || it.subtype.endsWith("+json")
+        } ?: false
+        if (response.code in setOf(401, 403)) {
+            throw IOException("A origem recusou o acesso. Renove sua sessão no Acervo ou confira o link.")
+        }
+        if (looksLikePage || !isIdentity(response)) {
+            throw IOException("O endereço não retornou o vídeo. Use um link direto HTTPS, como MP4 ou MKV.")
+        }
+    }
+
+    private suspend fun copyToDisk(response: Response, directory: File, cacheLimit: Long,
+        minimumFree: Long, targetFactory: TvCopyTargetFactory? = null, onCopy: (Long, Long?) -> Unit
+    ): TvSource {
+        if (response.code != 200) {
+            throw IOException("A origem não enviou um vídeo legível (HTTP ${response.code}). Confira o link ou baixe pelo Acervo.")
+        }
+
+        val body = requireNotNull(response.body)
+        val limit = if (targetFactory == null) minOf(cacheLimit, directory.usableSpace - minimumFree)
+            else Long.MAX_VALUE
+        val tooLarge = "Não há espaço para copiar este vídeo. Libere espaço, escolha um arquivo menor ou use Gravar aos poucos (quando disponível)."
+        val length = body.contentLength()
+        val expected = rangeSize ?: length
+        val tag = response.header("ETag")
+        if ((strongTag != null && tag != null && tag != strongTag) ||
+            (expected >= 0 && length >= 0 && length != expected))
+            throw IOException("O arquivo na nuvem mudou. Abra o vídeo novamente.")
+        val incomplete = "A cópia do vídeo da nuvem ficou incompleta. Tente novamente."
+        if (limit <= 0 || expected > limit) throw IOException(
+            if (targetFactory != null) "Não foi possível determinar espaço suficiente no cartão para a cópia."
+            else if (expected > cacheLimit) "O original tem ${tvSpace(expected)}; a cópia interna está limitada a ${tvSpace(cacheLimit)}. Espaço livre interno: ${tvSpace(directory.usableSpace)}. Escolha o cartão SD em Onde salvar."
+            else tooLarge + " Livre na memória interna: ${tvSpace(directory.usableSpace)}." +
+                if (expected > 0) " Necessário para a cópia e a reserva: ${tvSpace(expected + minimumFree)}." else ""
+        )
+        val total = expected.takeIf { it > 0 }
+        onCopy(0, total)
+        val destination = File(directory, "cloud-input")
+        val target = targetFactory?.invoke() ?: object : TvCopyTarget {
+            override fun open() = destination.outputStream()
+            override fun source(size: Long) = object : TvSource {
                 override fun read(request: TvRequest, mediaType: String) = tvFile(request, destination, mediaType)
             }
+            override fun delete() { destination.delete() }
         }
+        val targetFree = target.freeBytes()
+        val context = currentCoroutineContext()
+        var copied = 0L
+        try {
+            if (targetFree != null && expected > targetFree)
+                throw IOException("Livre no cartão: ${tvSpace(targetFree)}. Necessário para a cópia: ${tvSpace(expected)}.")
+            counted(body.byteStream()).use { input ->
+                target.open().use { output ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        context.ensureActive()
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        copied += count
+                        if (copied > limit) throw IOException(tooLarge)
+                        if (targetFactory == null && copied / (1024 * 1024) != (copied - count) / (1024 * 1024) &&
+                            directory.usableSpace < minimumFree + count) throw IOException(tooLarge)
+                        output.write(buffer, 0, count)
+                        meter?.write(count.toLong())
+                        if (copied / (512 * 1024) != (copied - count) / (512 * 1024)) onCopy(copied, total)
+                    }
+                }
+            }
+            if (copied == 0L || (expected >= 0 && copied != expected)) {
+                throw IOException(incomplete)
+            }
+        } catch (e: Exception) {
+            target.delete()
+            if (e is IOException && e.message !in setOf(tooLarge, incomplete) && e.message?.startsWith("Livre no cartão:") != true) {
+                throw IOException(if (targetFactory != null) "Não foi possível copiar no cartão. Confira o espaço, a permissão e o limite de tamanho de arquivo do cartão."
+                    else "A cópia do vídeo foi interrompida. Verifique a conexão, o espaço no local escolhido e o formato do cartão: FAT32 limita cada arquivo a 4 GiB.")
+            }
+            throw e
+        }
+        onCopy(copied, total)
+        temporary = target
+        return target.source(copied)
     }
 
     override fun read(request: TvRequest, mediaType: String): TvResponse {
@@ -142,18 +212,19 @@ internal class RemoteTvSource(
         val body = response.body
         val size = body?.contentLength()?.takeIf { it >= 0 }
         val header = response.header("Content-Range")
-        if (isIdentity(response)) {
+        val tag = response.header("ETag")
+        if (isIdentity(response) && (strongTag == null || tag == null || tag == strongTag)) {
             if (response.code == 206 && fetchRange != null) {
                 val total = matchingRange(response, fetchRange)
-                if (total != null) {
+                if (total != null && (rangeSize == null || total == rangeSize)) {
                     if (!request.head) return TvResponse(206, mediaType, size, header, seekable = true,
-                        body = body?.byteStream(), close = response::close)
+                        body = body?.byteStream()?.let(::counted), close = response::close)
                     response.close()
                     return tvSeekable(request, total, mediaType) { error("HEAD has no stream") }
                 }
             } else if (response.code == 200 && fetchRange == null && body != null) {
                 return TvResponse(200, mediaType, size, seekable = true,
-                    body = body.byteStream(), close = response::close)
+                    body = counted(body.byteStream()), close = response::close)
             } else if (response.code == 416 && !request.head && header != null && unsatisfiedRange.matches(header)) {
                 response.close()
                 return TvResponse(416, range = header, seekable = true)
@@ -162,6 +233,8 @@ internal class RemoteTvSource(
         response.close()
         return TvResponse(502)
     }
+
+    private fun counted(input: java.io.InputStream) = meter?.fromNetwork(input) ?: input
 
     private fun matchingRange(response: Response, requested: String): Long? {
         val (start, end, total) = response.header("Content-Range")?.let(partialRange::matchEntire)?.destructured
@@ -195,7 +268,16 @@ internal class RemoteTvSource(
         throw IOException("Muitos redirecionamentos.")
     }
 
+    /** The caller has taken ownership of the private download workspace. */
+    fun transferTemporaryCopy() { temporary = null }
+
+    fun releaseTemporaryCopy() {
+        temporary?.delete()
+        temporary = null
+    }
+
     override fun close() {
+        releaseTemporaryCopy()
         client.dispatcher.cancelAll()
         client.connectionPool.evictAll()
     }
@@ -211,3 +293,7 @@ internal fun sameSubnet(address: InetAddress, peer: InetAddress, prefix: Int): B
         (a[i].toInt() and mask) == (b[i].toInt() and mask)
     }
 }
+
+internal fun tvSpace(bytes: Long) = if (bytes >= 1024L * 1024 * 1024)
+    String.format(java.util.Locale.getDefault(), "%.2f GiB", bytes / (1024.0 * 1024 * 1024))
+    else String.format(java.util.Locale.getDefault(), "%.1f MiB", bytes / (1024.0 * 1024))

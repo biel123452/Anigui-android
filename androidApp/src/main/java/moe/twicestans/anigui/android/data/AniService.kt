@@ -9,7 +9,9 @@ import okhttp3.Dns
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
+import okio.BufferedSink
 import okhttp3.Response
 import org.json.JSONArray
 import org.json.JSONObject
@@ -32,7 +34,7 @@ import javax.crypto.spec.GCMParameterSpec
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 
-private const val CLOUD = "https://nuvem.twicestans.moe"
+internal const val CLOUD = "https://nuvem.twicestans.moe"
 private const val AUTH = "https://auth.twicestans.moe"
 private const val AUTH_HOST = "auth.twicestans.moe"
 // Fallback IPv4 verified from independent public DNS resolvers; TLS still verifies AUTH_HOST.
@@ -82,7 +84,7 @@ class AniService(context: Context) {
 
     fun savedSession(): AniSession? = current
 
-    suspend fun login(openBrowser: suspend (String) -> Unit): AniSession {
+    suspend fun login(saveOnDevice: Boolean = true, openBrowser: suspend (String) -> Unit): AniSession {
         val fresh = withContext(Dispatchers.IO) {
             val server = try {
                 ServerSocket(3000, 4).apply { soTimeout = 1000 }
@@ -108,7 +110,7 @@ class AniService(context: Context) {
             openBrowser(fresh.third)
             val code = withContext(Dispatchers.IO) { awaitCallback(fresh.first) }
             val session = withContext(Dispatchers.IO) { exchangeCode(code, fresh.second) }
-            saveSession(session)
+            if (saveOnDevice) saveSession(session)
             return session
         } finally {
             runCatching { fresh.first.close() }
@@ -157,13 +159,14 @@ class AniService(context: Context) {
         prefs.edit().remove("session_gcm").apply()
     }
 
-    private fun validSession(): AniSession {
+    internal fun importSession(raw: String) = saveSession(parseSession(JSONObject(raw)))
+
+    @Synchronized private fun validSession(): AniSession {
         var session = current ?: throw IOException("Entre com sua conta para abrir o acervo.")
         if (session.expiresAt <= System.currentTimeMillis() / 1000L + 120L) {
-            val response = postJson(
-                "$AUTH/auth/v1/token?grant_type=refresh_token",
-                JSONObject().put("refresh_token", session.refreshToken),
-                authHeaders = true
+            val response = authToken(
+                "refresh_token",
+                JSONObject().put("refresh_token", session.refreshToken)
             )
             val merged = JSONObject(session.raw)
             val keys = response.keys()
@@ -182,10 +185,9 @@ class AniService(context: Context) {
     }
 
     private fun exchangeCode(code: String, verifier: String): AniSession {
-        val result = postJson(
-            "$AUTH/auth/v1/token?grant_type=pkce",
-            JSONObject().put("auth_code", code).put("code_verifier", verifier),
-            authHeaders = true
+        val result = authToken(
+            "pkce",
+            JSONObject().put("auth_code", code).put("code_verifier", verifier)
         )
         if (!result.has("expires_at")) {
             result.put("expires_at", System.currentTimeMillis() / 1000L + result.optLong("expires_in", 3600L))
@@ -224,11 +226,11 @@ class AniService(context: Context) {
                     val denied = callback.getQueryParameter("error_description") ?: callback.getQueryParameter("error")
                     val code = callback.getQueryParameter("code")
                     if (!denied.isNullOrBlank()) {
-                        respond(socket, "200 OK", "Login cancelado. Volte ao AniGUI.")
+                        respond(socket, "200 OK", "Login cancelado. Volte ao LumeTela.")
                         throw IOException("Autorização recusada: $denied")
                     }
                     if (!code.isNullOrBlank()) {
-                        respond(socket, "200 OK", "Login concluído. Volte ao AniGUI.")
+                        respond(socket, "200 OK", "Código recebido. Volte ao LumeTela para concluir o login.", openApp = true)
                         return code
                     }
                     respond(socket, "400 Bad Request", "O retorno não continha um código de autorização.")
@@ -240,11 +242,10 @@ class AniService(context: Context) {
         throw IOException("O login expirou. Tente novamente.")
     }
 
-    private fun respond(socket: java.net.Socket, status: String, message: String) {
+    private fun respond(socket: java.net.Socket, status: String, message: String, openApp: Boolean = false) {
         val safeMessage = message.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;")
-        val isLoginSuccess = message == "Login concluído. Volte ao AniGUI."
-        val returnAction = if (isLoginSuccess) "<p><a style='color:#b9a0ff' href='anigui://auth-return'>Abrir AniGUI</a></p><script>setTimeout(function(){location.href='anigui://auth-return'},350)</script>" else ""
-        val body = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><title>AniGUI</title><body style='font:16px sans-serif;background:#111;color:#eee;padding:24px'>$safeMessage$returnAction</body>"
+        val returnAction = if (openApp) "<p><a style='color:#b9a0ff' href='lumetela://auth-return'>Abrir LumeTela</a></p><script>setTimeout(function(){location.href='lumetela://auth-return'},350)</script>" else ""
+        val body = "<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content='width=device-width'><title>LumeTela</title><body style='font:16px sans-serif;background:#111;color:#eee;padding:24px'>$safeMessage$returnAction</body></html>"
         val bytes = body.toByteArray(StandardCharsets.UTF_8)
         socket.getOutputStream().write(
             ("HTTP/1.1 $status\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: ${bytes.size}\r\nConnection: close\r\n\r\n").toByteArray(StandardCharsets.US_ASCII)
@@ -256,7 +257,7 @@ class AniService(context: Context) {
     private fun getJson(url: String, cookie: String): JSONObject {
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", "AniGUI-Android/1.0")
+            .header("User-Agent", "LumeTela-Android/1.0")
             .header("Accept", "application/json")
             .header("Cookie", cookie)
             .get()
@@ -268,19 +269,33 @@ class AniService(context: Context) {
         }
     }
 
-    private fun postJson(url: String, json: JSONObject, authHeaders: Boolean): JSONObject {
+    private fun authToken(grantType: String, json: JSONObject): JSONObject {
         val request = Request.Builder()
-            .url(url)
+            .url("$AUTH/auth/v1/token?grant_type=$grantType")
             .header("Accept", "application/json")
-        if (authHeaders) {
-            request.header("apikey", ANON_KEY)
-            request.header("Authorization", "Bearer $ANON_KEY")
-        }
-        request.post(json.toString().toRequestBody(JSON_MEDIA_TYPE))
-        return try {
-            httpClient.newCall(request.build()).execute().use { readResponse(it) }
-        } catch (e: UnknownHostException) {
-            throw dnsFailure(url, e)
+            .header("apikey", ANON_KEY)
+            .header("Authorization", "Bearer $ANON_KEY")
+        val payload = json.toString().toRequestBody(JSON_MEDIA_TYPE)
+        val tokenRequest = request.post(object : RequestBody() {
+            override fun contentType() = payload.contentType()
+            override fun contentLength() = payload.contentLength()
+            override fun isOneShot() = true
+            override fun writeTo(sink: BufferedSink) = payload.writeTo(sink)
+        }).build()
+        return connectAcervoAuth {
+            httpClient.newCall(tokenRequest).execute().use { response ->
+                if (response.code in setOf(400, 401, 403)) {
+                    throw IOException(if (grantType == "refresh_token") {
+                        "Sua sessão do Acervo não pôde ser renovada. Em Mais → Ajustes, saia da conta e entre novamente pelo Discord."
+                    } else {
+                        "O servidor do Acervo recusou o login. Inicie uma nova autorização pelo Discord."
+                    })
+                }
+                if (response.code in 500..599) {
+                    throw IOException("O serviço de login do Acervo está indisponível. Tente novamente mais tarde.")
+                }
+                readResponse(response)
+            }
         }
     }
 

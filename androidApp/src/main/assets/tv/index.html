@@ -3,36 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AniGUI · Estúdio de TV</title>
+  <title>LumeTela · Estúdio de TV</title>
+  <link rel="icon" type="image/svg+xml" href="brand.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="hls.min.js"></script>
   <script defer src="tv.js"></script>
 </head>
 <body>
   <main>
-    <header>
-      <span class="brand">AniGUI <span class="mark">TV</span></span>
-      <span class="badge"><span class="dot"></span> Rede local</span>
+    <header class="masthead">
+      <div class="brand"><img src="brand.svg" width="44" height="44" alt=""><span>Lume<span class="brand-accent">Tela</span></span><span class="mark">TV</span></div>
+      <span id="connection" class="badge">Conectando…</span>
     </header>
-    <section aria-labelledby="title">
+    <section class="player" aria-labelledby="title">
       <div class="stage">
-        <video id="video" controls playsinline preload="metadata" aria-label="Vídeo do AniGUI"></video>
+        <div id="standby" class="standby" aria-hidden="true">
+          <img src="brand.svg" width="76" height="76" alt="">
+          <span>ESTÚDIO DE TV</span>
+          <strong id="stage-title">Sua sessão aparece aqui</strong>
+        </div>
+        <video id="video" controls playsinline preload="metadata" aria-label="Vídeo do LumeTela"></video>
       </div>
       <div class="details">
-        <p class="eyebrow">DIRETO DO SEU CELULAR</p>
+        <div class="source-row">
+          <span class="eyebrow">DIRETO DO SEU CELULAR</span>
+          <span class="tag" id="source-meta" hidden></span>
+          <span class="tag" id="caption-meta" hidden>Legenda na TV</span>
+        </div>
         <h1 id="title">Estúdio de TV</h1>
-        <p id="state" role="status">Conectando ao AniGUI…</p>
-        <progress id="progress" max="100" value="0" hidden aria-label="Progresso da conversão"></progress>
+        <p id="state" class="play-state" role="status">Conectando ao LumeTela…</p>
+        <progress id="progress" max="100" hidden aria-label="Progresso da conversão"></progress>
+        <p id="conversion-io" class="conversion-io" hidden></p>
         <div class="actions">
-          <button type="button" id="play" disabled>Reproduzir</button>
+          <button type="button" id="play" class="primary" disabled>Reproduzir</button>
           <button type="button" id="alternate" hidden>Tentar outro player ao vivo</button>
           <button type="button" id="mp4" hidden>Usar MP4 pronto</button>
-          <a id="file" href="original" hidden>Abrir arquivo original</a>
-          <a id="download" href="video.mp4" download="AniGUI-TV.mp4" hidden>Baixar MP4</a>
+          <a class="action-link" id="file" href="original" hidden>Abrir arquivo original</a>
+          <a class="action-link" id="download" href="video.mp4" download="LumeTela-TV.mp4" hidden>Baixar MP4</a>
         </div>
       </div>
     </section>
-    <footer>O celular precisa continuar conectado ao mesmo Wi-Fi.</footer>
+    <section id="queue" class="queue" aria-labelledby="queue-heading" hidden>
+      <div class="queue-heading">
+        <h2 id="queue-heading">Na fila desta sessão</h2>
+        <span class="eyebrow">ACERVO</span>
+      </div>
+      <div class="queue-cards">
+        <div class="queue-card current">
+          <span class="eyebrow">EM EXIBIÇÃO</span>
+          <p id="queue-current" class="episode-title"></p>
+        </div>
+        <div class="queue-card">
+          <span class="eyebrow">A SEGUIR</span>
+          <p id="queue-next" class="episode-title"></p>
+          <p id="prepare-status" class="prepare-status" role="status"></p>
+          <progress id="prepare-progress" max="100" hidden aria-label="Download do próximo episódio"></progress>
+          <div class="actions">
+            <button type="button" id="prepare" hidden>Preparar próximo episódio</button>
+            <button type="button" id="next" class="primary" hidden>Próximo episódio</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="library" aria-labelledby="library-heading">
+      <div class="queue-heading"><div><span class="eyebrow">SUA BIBLIOTECA</span><h2 id="library-heading">Buscar vídeos</h2></div><button type="button" id="library-toggle">Abrir busca</button></div>
+      <div id="library-content" hidden>
+        <div class="source-switch" aria-label="Fonte da pesquisa">
+          <button type="button" class="source-tab" data-source="acervo" aria-pressed="true">Acervo</button>
+          <button type="button" class="source-tab" data-source="downloads" aria-pressed="false">Downloads</button>
+          <button type="button" class="source-tab" data-source="stremio" aria-pressed="false">Stremio</button>
+        </div>
+        <form id="library-search" class="library-search"><label for="library-query">Buscar no Acervo</label><div><input id="library-query" maxlength="120" type="search" placeholder="Anime, filme ou episódio"><button class="primary" type="submit">Buscar</button></div></form>
+        <div id="stremio-discover" class="actions" hidden>
+          <label>Tipo <select id="stremio-kind"><option value="movie">Filmes</option><option value="series">Séries</option></select></label>
+          <label>Coleção <select id="stremio-shelf"><option value="Popular">Populares</option><option value="Featured">Bem avaliados</option><option value="Animation">Animação</option></select></label>
+        </div>
+        <section id="library-details" class="title-details" hidden aria-labelledby="library-title">
+          <div id="library-art" class="title-art">
+            <img id="library-backdrop" alt="" hidden>
+            <img id="library-poster" alt="" hidden>
+            <h3 id="library-title"></h3>
+          </div>
+          <p id="library-synopsis"></p>
+          <div class="actions" id="library-clips"></div>
+          <div id="library-preview" class="clip-preview" hidden>
+            <h4 id="library-preview-title"></h4>
+            <div id="library-preview-media"></div>
+            <p id="library-preview-note" role="status"></p>
+            <button type="button" id="library-preview-audio" hidden>Ouvir só o áudio</button>
+            <button type="button" id="library-preview-close">Fechar player</button>
+          </div>
+          <div class="actions"><button class="primary" type="button" id="library-title-open">Abrir pasta</button>
+            <button type="button" id="library-art-open" hidden>Ver arte</button>
+            <button type="button" id="library-title-close">Voltar aos resultados</button></div>
+        </section>
+        <div class="library-heading"><button type="button" id="library-root">Início</button><button type="button" id="library-back" hidden>Voltar</button><strong id="library-path">Acervo</strong></div>
+        <p id="library-status" role="status">Carregando…</p><div id="library-confirm" hidden><p id="library-confirm-title" class="library-note"></p><button type="button" class="primary" id="library-confirm-open">Abrir vídeo</button><button type="button" id="library-confirm-cancel">Cancelar</button></div><div id="library-items" class="library-items"></div><button type="button" id="library-more" hidden>Mostrar mais</button>
+        <p class="library-note">Ao abrir outro vídeo, a conversão atual será interrompida. Arquivos temporários permanecem até encerrar o Estúdio.</p>
+      </div>
+    </section>
+    <section id="tv-settings" class="library" hidden aria-labelledby="settings-heading">
+      <span class="eyebrow">NOVO VÍDEO</span><h2 id="settings-heading">Preparar transmissão</h2>
+      <p class="library-note">Revise as opções para este arquivo. Legendas externas e pasta de destino são escolhidas no celular.</p>
+      <form id="tv-settings-form">
+        <div class="settings-grid">
+          <label>Qualidade<select name="profile" id="setting-profile"><option value="Light">Leve · 720p</option><option value="Balanced">Equilibrado · 1080p</option><option value="Detail">Alta qualidade</option><option value="Custom">Personalizado</option><option value="CopyVideo">Preservar vídeo da fonte</option><option value="Original">Original sem conversão</option></select></label>
+          <label>Resolução máxima (personalizado)<select name="height"><option value="0">Igual à fonte</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">2160p</option></select></label>
+          <label>Bitrate de vídeo (kb/s, personalizado)<input name="bitrate" type="number" min="500" max="35000" step="500" value="5500"></label>
+          <label>Quadros por segundo<select name="fps"><option value="0">Igual à fonte</option><option value="24">Até 24</option><option value="30">Até 30</option><option value="60">Até 60</option></select></label>
+          <label>Áudio<select name="audio" id="setting-audio"></select></label>
+          <label>Legenda embutida<select name="subtitle" id="setting-subtitle"></select></label>
+          <label>Exibição da legenda<select name="captionMode"><option value="browser">Legenda na TV · rápida</option><option value="burn">Gravar na imagem</option><option value="progressive">Gravar aos poucos · experimental</option></select></label>
+          <label>Formato do áudio salvo<select name="audioFormat"><option value="Aac">AAC</option><option value="Ac3">AC-3</option><option value="Flac">FLAC</option><option value="Source">Mesmo formato da fonte</option></select></label>
+          <label>Canais do áudio salvo<select name="channels"><option value="0">Mesmos da fonte</option><option value="1">Mono</option><option value="2">Estéreo</option><option value="6">5.1</option><option value="8">7.1</option></select></label>
+          <label>Bitrate do áudio salvo<select name="audioRate"><option>96</option><option>128</option><option selected>160</option><option>192</option><option>224</option><option>256</option><option>320</option><option>384</option><option>448</option><option>512</option><option>576</option><option>640</option></select></label>
+          <label>Arquivo salvo<select name="container"><option value="Mp4">MP4</option><option value="Mkv">MKV</option><option value="Ts">MPEG-TS</option></select></label>
+        </div>
+        <div class="checks"><label><input type="checkbox" name="sourceBitrate"> Usar bitrate de vídeo da fonte</label><label><input type="checkbox" name="sourceAudio"> Usar bitrate de áudio da fonte</label><label><input type="checkbox" name="keep" checked> Guardar conversão no Histórico</label><label><input type="checkbox" name="mp4" checked> Disponibilizar MP4 no site</label></div>
+        <p class="library-note">Na transmissão ao vivo o áudio é AAC estéreo. As opções de áudio e formato acima valem para o arquivo salvo. Para manter HDR e 10 bits, use Original ou preservar vídeo compatível.</p>
+        <p id="settings-error" role="alert" class="library-error"></p><button type="submit" class="primary" id="settings-start">Iniciar transmissão</button>
+      </form>
+    </section>
+    <footer>Rede local · mantenha o celular e a TV no mesmo Wi-Fi.</footer>
   </main>
+  <section id="art-screen" tabindex="-1" role="dialog" aria-modal="true" aria-label="Arte da obra" hidden>
+    <img id="art-screen-image" alt="">
+  </section>
 </body>
 </html>

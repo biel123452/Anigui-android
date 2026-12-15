@@ -13,11 +13,11 @@ import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
 fun createStreamPlayer(context: Context, streamUrl: String, cookie: String, resumeAt: Long = 0): ExoPlayer {
     val headers = buildMap {
-        put("User-Agent", "AniGUI-Android/1.1")
+        put("User-Agent", "LumeTela-Android/1.1")
         if (cookie.isNotBlank()) put("Cookie", cookie)
     }
     val httpFactory = DefaultHttpDataSource.Factory()
-        .setUserAgent("AniGUI-Android/1.1")
+        .setUserAgent("LumeTela-Android/1.1")
         .setDefaultRequestProperties(headers)
     val dataSourceFactory = DefaultDataSource.Factory(context, httpFactory)
     val mediaSourceFactory = DefaultMediaSourceFactory(context)

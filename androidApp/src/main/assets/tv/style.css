@@ -1,28 +1,110 @@
-:root{color-scheme:dark;--ink:#f1f0ff;--muted:#b8b9d3;--accent:#bebaFF;--line:#363750;--card:#17182a}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#27254c,#0c0d17 65%);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
-main{width:92%;max-width:1060px;margin:0 auto;padding:2rem 0 1.5rem}
-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.25rem}
-.brand{font-size:1.5rem;font-weight:800;letter-spacing:.02em}
-.mark,.badge{border-radius:999px;padding:.25rem .65rem;font-size:.85rem}
-.mark{background:#30305a;color:#ddd9ff;margin-left:.15rem}
-.badge{border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#91ecc6;margin-right:.3rem}
-section{border:1px solid var(--line);border-radius:1.2rem;overflow:hidden;background:var(--card);box-shadow:0 1rem 3rem #080912a0}
-.stage{background:#090911}
-video{width:100%;aspect-ratio:16/9;max-height:64vh;display:block;object-fit:contain}
-.details{padding:1rem 1.5rem 1.4rem}
-.eyebrow{color:var(--accent);font-size:.75rem;font-weight:750;letter-spacing:.13em;margin:0}
-h1{font-size:clamp(1.4rem,4vw,2.4rem);line-height:1.2;margin:.2rem 0;overflow-wrap:anywhere}
-#state,footer{color:var(--muted)}
-.actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
-button,.actions a{font:inherit;font-weight:650;border-radius:.7rem;padding:.55rem 1rem}
-button{border:1px solid transparent;background:var(--accent);color:#1c1950;cursor:pointer}
-button:disabled{opacity:.48;cursor:default}
-#mp4{border-color:var(--line);background:#282941;color:var(--ink)}
-a{color:var(--accent)}
-a:focus,button:focus,video:focus{outline:3px solid #95efd5;outline-offset:3px}
-progress{width:100%;accent-color:var(--accent);margin-bottom:.8rem}
-footer{text-align:center;margin-top:.8rem;font-size:.85rem}
-@media(max-width:540px){main{width:94%;padding-top:.85rem}.details{padding:1rem}.badge{font-size:.75rem}}
+body{margin:0;background:#0b111b;background:radial-gradient(ellipse at 6% 9%,#152a29 0,transparent 55%),radial-gradient(ellipse at 96% 52%,#192642 0,transparent 65%),#0b111b;color:#f3f5ff;font:16px/1.45 Arial,sans-serif}
+main{width:94%;max-width:1380px;margin:0 auto;padding:24px 0}
+.masthead,.brand,.source-row,.actions,.queue-heading{display:flex;align-items:center}
+.masthead,.queue-heading{justify-content:space-between}
+.masthead{margin-bottom:22px}
+.brand{font-size:29px;font-weight:800}
+.brand img{margin-right:12px;border-radius:12px}
+.brand-accent{color:#87bcff}
+.mark,.badge,.tag{display:inline-block;font-size:14px;border-radius:20px;padding:4px 10px;border:1px solid #425076}
+.mark{margin-left:12px;background:#202d4e;color:#c3d2ff;letter-spacing:.13em}
+.badge{background:#132c2d;color:#c5f4e6;white-space:nowrap}
+.badge:before{content:"";display:inline-block;border-radius:50%;width:8px;height:8px;background:#69dabc;margin-right:8px}
+.badge.offline{background:#322533;color:#ffd4d1}
+.badge.offline:before{background:#f2a7a1}
+.player,.queue{border:1px solid #303b50;border-radius:20px;background:#121a29;overflow:hidden}
+.stage{position:relative;height:0;padding-bottom:56.25%;background:#070c15}
+.stage video,.standby{position:absolute;top:0;left:0;width:100%;height:100%}
+.stage video{display:block;object-fit:contain}
+.standby{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(ellipse at 52% 4%,#253854,#111a2a 62%,#0c1321);pointer-events:none;z-index:1}
+.standby span{color:#9cc5fb;letter-spacing:.2em;font-size:13px;font-weight:bold;margin:18px 0 5px}
+.standby strong{font-size:22px;overflow-wrap:break-word;max-width:100%}
+.details{padding:20px 26px 25px}
+.source-row,.actions{flex-wrap:wrap}
+.source-row>*{margin:0 9px 6px 0}
+.eyebrow{color:#aabbf9;font-weight:bold;font-size:13px;letter-spacing:.11em}
+.tag{font-size:13px;padding:3px 9px;background:#20304a;color:#c6e5fc}
+h1,h2,p{margin:0}
+h1{font-size:28px;line-height:1.24;overflow-wrap:break-word;margin:2px 0 12px}
+h2{font-size:20px}
+.play-state,.prepare-status,.conversion-io,footer{color:#b9c7db}
+.play-state{margin-bottom:12px}
+.actions{margin-top:11px}
+button,.action-link{display:inline-block;border-radius:10px;border:1px solid #526585;background:#202d43;color:#eff4ff;padding:11px 16px;font:inherit;font-weight:bold;line-height:1.4;min-height:46px;cursor:pointer;text-decoration:none;margin:0 9px 8px 0}
+button.primary{background:#a7b8ff;border-color:#a7b8ff;color:#141d3d}
+button:disabled{opacity:.5;cursor:default}
+a:focus,button:focus,video:focus{outline:3px solid #8af3d1;outline-offset:3px}
+progress{width:100%;height:8px;accent-color:#a7b8ff;margin:3px 0 10px}
+.conversion-io{font-size:14px;margin:0 0 7px}
+.conversion-io span{display:inline-block;margin:0 14px 4px 0}
+.queue{margin-top:18px;padding:16px 20px 20px;background:#14202d}
+.queue-heading{margin-bottom:12px}
+.queue-cards{display:flex;flex-wrap:wrap;margin:0 -6px}
+.queue-card{flex:1 1 340px;min-width:0;margin:0 6px 6px;padding:14px 16px;border-radius:13px;border:1px solid #354358;background:#1b2839}
+.queue-card.current{background:#243450;border-color:#526aa2}
+.episode-title{margin:4px 0 7px;font-weight:bold;overflow-wrap:break-word;word-wrap:break-word}
+.prepare-status{min-height:1.45em;font-size:15px}
+footer{text-align:center;margin:18px 0 0;font-size:14px}
+@media(min-width:940px){.stage{height:61vh;max-height:690px;padding:0}.queue-card.current{flex-grow:.85}}
+@media(max-width:540px){main{padding-top:12px}.masthead{margin-bottom:14px}.brand{font-size:22px}.brand img{width:34px;height:34px;margin-right:8px}.mark,.badge{font-size:12px;padding:3px 6px}.mark{margin-left:7px}.details,.queue{padding:14px}.standby img{width:45px;height:45px}.standby strong{font-size:17px}.standby span{margin-top:10px}h1{font-size:22px}}
+
+.library{margin-top:18px;padding:20px 24px;border:1px solid #344258;border-radius:20px;background:#14202d}.library-search label,.settings-grid label{display:block;color:#c6d4e8;font-weight:bold;font-size:15px}.library-search div{display:flex;margin-top:8px}.library-search input{flex:1;margin-right:10px}.library-heading{display:flex;align-items:center;flex-wrap:wrap;margin-top:12px}.library-heading strong{overflow-wrap:anywhere}.library-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0}.library-items button{text-align:left;margin:0;min-width:0;overflow-wrap:anywhere;background:#1d2b3c}.library-items small{display:block;color:#a9bad2;margin-top:5px}.library-note{font-size:14px;color:#aebfd5;margin:12px 0}.library-error{color:#ffb6bc;margin:10px 0}.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}.settings-grid input,.settings-grid select,.library-search input{width:100%;min-width:0;min-height:48px;border-radius:9px;border:1px solid #526585;background:#0e1828;color:#fff;font:16px Arial,sans-serif;padding:10px;margin-top:6px}.checks label{display:block;margin:12px 0}.checks input{width:20px;height:20px;vertical-align:middle;margin-right:8px}input:focus,select:focus{outline:3px solid #8af3d1;outline-offset:3px}@media(max-width:540px){.library{padding:14px}.library-search div{flex-wrap:wrap}.library-search input{margin:0 0 10px}.library-items{grid-template-columns:1fr}}
+
+.source-switch{display:flex;flex-wrap:wrap;margin-bottom:12px}.source-tab[aria-pressed="true"]{background:#a7b8ff;color:#141d3d;border-color:#a7b8ff}
+
+/* Material-inspired surfaces; focus remains visible for TV remotes. */
+body{background:radial-gradient(ellipse at 8% 0,#293347 0,transparent 52%),radial-gradient(ellipse at 98% 45%,#302944 0,transparent 58%),#11121b}
+.player,.queue,.library{border-color:#403c54;border-radius:28px;background:#1c1a28}
+.queue-card,.library-items button{border-radius:20px 10px 20px 10px;background:#292638}
+button,.action-link{border-radius:18px 10px 18px 10px;transition:background-color .16s ease,transform .16s ease}
+button.primary,.source-tab[aria-pressed="true"]{background:#cec0ff;border-color:#cec0ff;color:#292054}
+button:focus,.action-link:focus,input:focus,select:focus{outline:4px solid #a4e9d3;outline-offset:3px}
+button:active{transform:scale(.97)}
+
+.title-details { padding: 1rem; margin: 1rem 0; border: 1px solid var(--border, #4b526e); border-radius: 1rem; }
+.clip-preview { margin: 1rem 0; max-width: 800px; }
+.clip-preview video, .clip-preview iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; display: block; }
+.clip-preview iframe { min-height: 200px; }
+
+.title-art { position: relative; isolation: isolate; display: flex; align-items: flex-end; gap: 1rem; overflow: hidden; border-radius: .65rem; }
+.title-art.with-art { min-height: 8rem; padding: .7rem; background: #181827; }
+.title-art.with-art::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #0004, #000b 46%, #171520ee); }
+#library-title { margin: 0; font-size: clamp(1.1rem, 3vw, 1.8rem); }
+#library-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+#library-poster { width: 4.6rem; aspect-ratio: 2 / 3; object-fit: contain; border-radius: .45rem; }
+
+#art-screen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #000; }
+#art-screen-image { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+#art-screen:focus { outline: none; }
+#stremio-discover { gap: 12px; }
+#stremio-discover label { display: flex; align-items: center; gap: 8px; }
+#stremio-discover select { min-height: 42px; padding: 8px 12px; border: 1px solid #506681; border-radius: 12px; background: #202e43; color: #fff; font: inherit; }
+
+.clip-preview audio { width: 100%; min-height: 48px; display: block; }
+
+/* Connected Samsung experience; the browser home keeps its existing layout. */
+.samsung-tv body{background:radial-gradient(ellipse at 0 0,#223d48 0,transparent 55%),#0c111b}
+.samsung-tv main{display:flex;flex-direction:column;max-width:1760px;width:93%;padding:26px 0;font-size:clamp(16px,1.25vw,23px)}
+.samsung-tv .masthead{order:0;gap:14px;margin-bottom:14px}
+.samsung-tv .masthead .brand{margin-right:auto}
+.samsung-back{margin:0}
+.samsung-tv #tv-settings{order:1;margin:0 0 16px}
+.samsung-tv .library:not(#tv-settings){order:3;margin:0}
+.samsung-tv .player{order:2;margin:0 0 14px}
+.samsung-tv .stage{display:none}
+.samsung-tv .player .details{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;padding:12px 20px}
+.samsung-tv .player .details>:not(.actions){grid-column:1}
+.samsung-tv .player .details>.actions{grid-column:2;grid-row:1 / span 5;margin:0;align-self:center}
+.samsung-tv .play-state{margin:0}
+.samsung-tv .queue{order:4}
+.samsung-tv footer{order:5}
+.samsung-tv .library-items{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.samsung-tv button:focus,.samsung-tv .action-link:focus{outline:3px solid #defdf4;background:#a4e9d3;color:#132625}
+.samsung-full body{overflow:hidden}
+.samsung-full .stage{display:block;position:fixed;inset:0;width:100vw;height:100vh;max-height:none;padding:0;z-index:30;background:#000;outline:0}
+.samsung-full .stage video{object-fit:contain;outline:0}
+.samsung-full .stage .standby{background:#000}
+.samsung-hint,.samsung-error{position:absolute;z-index:2;left:50%;bottom:5vh;transform:translateX(-50%);max-width:85%;padding:12px 20px;border-radius:20px;background:#0c1724ed;color:#fff;text-align:center}
+.samsung-error{bottom:13vh;background:#381e2b}

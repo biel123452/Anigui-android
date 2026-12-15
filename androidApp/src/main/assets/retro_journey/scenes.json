@@ -1,0 +1,2706 @@
+{
+  "provenance": "CodeRabbit · original LumeTela artwork",
+  "scenes": [
+    {
+      "name": "Trem sobre a água",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": true,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Casa das lanternas",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          117,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "Ponte vermelha",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Campo florido",
+      "category": "original",
+      "genre": "original",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Bosque encantado",
+      "category": "original",
+      "genre": "original",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Rua das lanternas",
+      "category": "original",
+      "genre": "original",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Terraços verdes",
+      "category": "original",
+      "genre": "original",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Estação do lago",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Caminho do túnel",
+      "category": "original",
+      "genre": "original",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Cais do lago",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Arco da maré",
+      "category": "original",
+      "genre": "original",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Vila das chaminés",
+      "category": "original",
+      "genre": "original",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          55,
+          46
+        ],
+        [
+          167,
+          53
+        ]
+      ]
+    },
+    {
+      "name": "Santuário de bambu",
+      "category": "original",
+      "genre": "original",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Pomar de ameixeiras",
+      "category": "original",
+      "genre": "original",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Observatório da serra",
+      "category": "original",
+      "genre": "original",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Praça dos guarda-chuvas",
+      "category": "original",
+      "genre": "original",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Moinho do riacho",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          83,
+          52
+        ]
+      ]
+    },
+    {
+      "name": "Lago dos nenúfares",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Passo nevado",
+      "category": "original",
+      "genre": "original",
+      "terrain": "snow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Refúgio da montanha",
+      "category": "original",
+      "genre": "original",
+      "terrain": "snow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          53,
+          55
+        ]
+      ]
+    },
+    {
+      "name": "Pedras do vento",
+      "category": "original",
+      "genre": "original",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Horta da colina",
+      "category": "original",
+      "genre": "original",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Pátio dos sinos",
+      "category": "original",
+      "genre": "original",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          267,
+          50
+        ]
+      ]
+    },
+    {
+      "name": "Cascata das fitas",
+      "category": "original",
+      "genre": "original",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Feira do porto",
+      "category": "original",
+      "genre": "original",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Passarela de sal",
+      "category": "original",
+      "genre": "original",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Clareira dos vaga-lumes",
+      "category": "original",
+      "genre": "original",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Jardim de bordo",
+      "category": "original",
+      "genre": "original",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Ponte de pedra",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos telhados azuis",
+      "category": "original",
+      "genre": "original",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          55,
+          32
+        ],
+        [
+          163,
+          54
+        ],
+        [
+          278,
+          29
+        ]
+      ]
+    },
+    {
+      "name": "Sítio dos girassóis",
+      "category": "original",
+      "genre": "original",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": [
+        [
+          151,
+          42
+        ]
+      ]
+    },
+    {
+      "name": "Jardim de vidro",
+      "category": "original",
+      "genre": "original",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Ponte suspensa",
+      "category": "original",
+      "genre": "original",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Estação nas nuvens",
+      "category": "original",
+      "genre": "original",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Praia das conchas",
+      "category": "original",
+      "genre": "original",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Baía do farol",
+      "category": "original",
+      "genre": "original",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Vila das termas",
+      "category": "original",
+      "genre": "original",
+      "terrain": "snow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          70,
+          52
+        ],
+        [
+          256,
+          46
+        ]
+      ]
+    },
+    {
+      "name": "Pinheiros de prata",
+      "category": "original",
+      "genre": "original",
+      "terrain": "snow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Sinos da floresta",
+      "category": "original",
+      "genre": "original",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Estrada dos cataventos",
+      "category": "original",
+      "genre": "original",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Passagem das arcadas",
+      "category": "original",
+      "genre": "original",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": [
+        [
+          68,
+          20
+        ]
+      ]
+    },
+    {
+      "name": "Praça dos relógios",
+      "category": "original",
+      "genre": "original",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Ilha dos portais",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Canto das garças",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Santuário da neblina",
+      "category": "original",
+      "genre": "original",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Costa da lua",
+      "category": "original",
+      "genre": "original",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Varanda do desfiladeiro",
+      "category": "original",
+      "genre": "original",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Horta de inverno",
+      "category": "original",
+      "genre": "original",
+      "terrain": "snow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Ponte do amanhecer",
+      "category": "original",
+      "genre": "original",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Último cais",
+      "category": "original",
+      "genre": "original",
+      "terrain": "lake",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          69,
+          46
+        ]
+      ]
+    },
+    {
+      "name": "Academia estelar · Abertura",
+      "category": "anime",
+      "genre": "academy",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Academia estelar · Travessia",
+      "category": "anime",
+      "genre": "academy",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Academia estelar · Encontro",
+      "category": "anime",
+      "genre": "academy",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Academia estelar · Entardecer",
+      "category": "anime",
+      "genre": "academy",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Academia estelar · Horizonte",
+      "category": "anime",
+      "genre": "academy",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Festival das lanternas · Abertura",
+      "category": "anime",
+      "genre": "festival",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Festival das lanternas · Travessia",
+      "category": "anime",
+      "genre": "festival",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Festival das lanternas · Encontro",
+      "category": "anime",
+      "genre": "festival",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Festival das lanternas · Entardecer",
+      "category": "anime",
+      "genre": "festival",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Festival das lanternas · Horizonte",
+      "category": "anime",
+      "genre": "festival",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Missão dos heróis · Abertura",
+      "category": "anime",
+      "genre": "shonen",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Missão dos heróis · Travessia",
+      "category": "anime",
+      "genre": "shonen",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Missão dos heróis · Encontro",
+      "category": "anime",
+      "genre": "shonen",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Missão dos heróis · Entardecer",
+      "category": "anime",
+      "genre": "shonen",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Missão dos heróis · Horizonte",
+      "category": "anime",
+      "genre": "shonen",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Oficina mecha · Abertura",
+      "category": "anime",
+      "genre": "mecha",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": [
+        [
+          179,
+          37
+        ]
+      ]
+    },
+    {
+      "name": "Oficina mecha · Travessia",
+      "category": "anime",
+      "genre": "mecha",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          83,
+          34
+        ]
+      ]
+    },
+    {
+      "name": "Oficina mecha · Encontro",
+      "category": "anime",
+      "genre": "mecha",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Oficina mecha · Entardecer",
+      "category": "anime",
+      "genre": "mecha",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          272,
+          46
+        ]
+      ]
+    },
+    {
+      "name": "Oficina mecha · Horizonte",
+      "category": "anime",
+      "genre": "mecha",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Encontro sob as flores · Abertura",
+      "category": "anime",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Encontro sob as flores · Travessia",
+      "category": "anime",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Encontro sob as flores · Encontro",
+      "category": "anime",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Encontro sob as flores · Entardecer",
+      "category": "anime",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Encontro sob as flores · Horizonte",
+      "category": "anime",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Quadra da escola · Abertura",
+      "category": "anime",
+      "genre": "esporte",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Quadra da escola · Travessia",
+      "category": "anime",
+      "genre": "esporte",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Quadra da escola · Encontro",
+      "category": "anime",
+      "genre": "esporte",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Quadra da escola · Entardecer",
+      "category": "anime",
+      "genre": "esporte",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Quadra da escola · Horizonte",
+      "category": "anime",
+      "genre": "esporte",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Bairro tranquilo · Abertura",
+      "category": "anime",
+      "genre": "cotidiano",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": [
+        [
+          53,
+          48
+        ]
+      ]
+    },
+    {
+      "name": "Bairro tranquilo · Travessia",
+      "category": "anime",
+      "genre": "cotidiano",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          271,
+          49
+        ]
+      ]
+    },
+    {
+      "name": "Bairro tranquilo · Encontro",
+      "category": "anime",
+      "genre": "cotidiano",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          160,
+          55
+        ]
+      ]
+    },
+    {
+      "name": "Bairro tranquilo · Entardecer",
+      "category": "anime",
+      "genre": "cotidiano",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Bairro tranquilo · Horizonte",
+      "category": "anime",
+      "genre": "cotidiano",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          71,
+          42
+        ]
+      ]
+    },
+    {
+      "name": "Biblioteca arcana · Abertura",
+      "category": "anime",
+      "genre": "magia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Biblioteca arcana · Travessia",
+      "category": "anime",
+      "genre": "magia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Biblioteca arcana · Encontro",
+      "category": "anime",
+      "genre": "magia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Biblioteca arcana · Entardecer",
+      "category": "anime",
+      "genre": "magia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Biblioteca arcana · Horizonte",
+      "category": "anime",
+      "genre": "magia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos espíritos · Abertura",
+      "category": "anime",
+      "genre": "sobrenatural",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos espíritos · Travessia",
+      "category": "anime",
+      "genre": "sobrenatural",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos espíritos · Encontro",
+      "category": "anime",
+      "genre": "sobrenatural",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos espíritos · Entardecer",
+      "category": "anime",
+      "genre": "sobrenatural",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos espíritos · Horizonte",
+      "category": "anime",
+      "genre": "sobrenatural",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Trilha dos aventureiros · Abertura",
+      "category": "anime",
+      "genre": "aventura",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Trilha dos aventureiros · Travessia",
+      "category": "anime",
+      "genre": "aventura",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Trilha dos aventureiros · Encontro",
+      "category": "anime",
+      "genre": "aventura",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Trilha dos aventureiros · Entardecer",
+      "category": "anime",
+      "genre": "aventura",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Trilha dos aventureiros · Horizonte",
+      "category": "anime",
+      "genre": "aventura",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Distrito neon · Abertura",
+      "category": "anime",
+      "genre": "cyberpunk",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Distrito neon · Travessia",
+      "category": "anime",
+      "genre": "cyberpunk",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          182,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "Distrito neon · Encontro",
+      "category": "anime",
+      "genre": "cyberpunk",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          269,
+          41
+        ]
+      ]
+    },
+    {
+      "name": "Distrito neon · Entardecer",
+      "category": "anime",
+      "genre": "cyberpunk",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          91,
+          38
+        ]
+      ]
+    },
+    {
+      "name": "Distrito neon · Horizonte",
+      "category": "anime",
+      "genre": "cyberpunk",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          177,
+          43
+        ]
+      ]
+    },
+    {
+      "name": "Porto dos navegantes · Abertura",
+      "category": "anime",
+      "genre": "marítimo",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Porto dos navegantes · Travessia",
+      "category": "anime",
+      "genre": "marítimo",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Porto dos navegantes · Encontro",
+      "category": "anime",
+      "genre": "marítimo",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Porto dos navegantes · Entardecer",
+      "category": "anime",
+      "genre": "marítimo",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Porto dos navegantes · Horizonte",
+      "category": "anime",
+      "genre": "marítimo",
+      "terrain": "coast",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos guardiões · Abertura",
+      "category": "anime",
+      "genre": "heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos guardiões · Travessia",
+      "category": "anime",
+      "genre": "heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos guardiões · Encontro",
+      "category": "anime",
+      "genre": "heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos guardiões · Entardecer",
+      "category": "anime",
+      "genre": "heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos guardiões · Horizonte",
+      "category": "anime",
+      "genre": "heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Mundo esquecido · Abertura",
+      "category": "anime",
+      "genre": "pós-apocalipse",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Mundo esquecido · Travessia",
+      "category": "anime",
+      "genre": "pós-apocalipse",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          182,
+          41
+        ]
+      ]
+    },
+    {
+      "name": "Mundo esquecido · Encontro",
+      "category": "anime",
+      "genre": "pós-apocalipse",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          295,
+          34
+        ]
+      ]
+    },
+    {
+      "name": "Mundo esquecido · Entardecer",
+      "category": "anime",
+      "genre": "pós-apocalipse",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          85,
+          42
+        ]
+      ]
+    },
+    {
+      "name": "Mundo esquecido · Horizonte",
+      "category": "anime",
+      "genre": "pós-apocalipse",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          172,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "Vilarejo dos samurais · Abertura",
+      "category": "anime",
+      "genre": "histórico",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Vilarejo dos samurais · Travessia",
+      "category": "anime",
+      "genre": "histórico",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Vilarejo dos samurais · Encontro",
+      "category": "anime",
+      "genre": "histórico",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Vilarejo dos samurais · Entardecer",
+      "category": "anime",
+      "genre": "histórico",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Vilarejo dos samurais · Horizonte",
+      "category": "anime",
+      "genre": "histórico",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Estação orbital · Abertura",
+      "category": "anime",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Estação orbital · Travessia",
+      "category": "anime",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Estação orbital · Encontro",
+      "category": "anime",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Estação orbital · Entardecer",
+      "category": "anime",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Estação orbital · Horizonte",
+      "category": "anime",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Caso da noite · Abertura",
+      "category": "anime",
+      "genre": "mistério",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Caso da noite · Travessia",
+      "category": "anime",
+      "genre": "mistério",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Caso da noite · Encontro",
+      "category": "anime",
+      "genre": "mistério",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Caso da noite · Entardecer",
+      "category": "anime",
+      "genre": "mistério",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Caso da noite · Horizonte",
+      "category": "anime",
+      "genre": "mistério",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Palco dos ídolos · Abertura",
+      "category": "anime",
+      "genre": "música",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Palco dos ídolos · Travessia",
+      "category": "anime",
+      "genre": "música",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Palco dos ídolos · Encontro",
+      "category": "anime",
+      "genre": "música",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Palco dos ídolos · Entardecer",
+      "category": "anime",
+      "genre": "música",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Palco dos ídolos · Horizonte",
+      "category": "anime",
+      "genre": "música",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Reino das nuvens · Abertura",
+      "category": "anime",
+      "genre": "fantasia",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Reino das nuvens · Travessia",
+      "category": "anime",
+      "genre": "fantasia",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Reino das nuvens · Encontro",
+      "category": "anime",
+      "genre": "fantasia",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Reino das nuvens · Entardecer",
+      "category": "anime",
+      "genre": "fantasia",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Reino das nuvens · Horizonte",
+      "category": "anime",
+      "genre": "fantasia",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Circuito veloz · Abertura",
+      "category": "anime",
+      "genre": "corrida",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Circuito veloz · Travessia",
+      "category": "anime",
+      "genre": "corrida",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Circuito veloz · Encontro",
+      "category": "anime",
+      "genre": "corrida",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Circuito veloz · Entardecer",
+      "category": "anime",
+      "genre": "corrida",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Circuito veloz · Horizonte",
+      "category": "anime",
+      "genre": "corrida",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Perseguição urbana · Abertura",
+      "category": "cinema",
+      "genre": "ação",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Perseguição urbana · Travessia",
+      "category": "cinema",
+      "genre": "ação",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Perseguição urbana · Encontro",
+      "category": "cinema",
+      "genre": "ação",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Perseguição urbana · Entardecer",
+      "category": "cinema",
+      "genre": "ação",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Perseguição urbana · Horizonte",
+      "category": "cinema",
+      "genre": "ação",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Expedição perdida · Abertura",
+      "category": "cinema",
+      "genre": "aventura",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Expedição perdida · Travessia",
+      "category": "cinema",
+      "genre": "aventura",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Expedição perdida · Encontro",
+      "category": "cinema",
+      "genre": "aventura",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Expedição perdida · Entardecer",
+      "category": "cinema",
+      "genre": "aventura",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Expedição perdida · Horizonte",
+      "category": "cinema",
+      "genre": "aventura",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Estúdio de animação · Abertura",
+      "category": "cinema",
+      "genre": "animação",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Estúdio de animação · Travessia",
+      "category": "cinema",
+      "genre": "animação",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Estúdio de animação · Encontro",
+      "category": "cinema",
+      "genre": "animação",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Estúdio de animação · Entardecer",
+      "category": "cinema",
+      "genre": "animação",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Estúdio de animação · Horizonte",
+      "category": "cinema",
+      "genre": "animação",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Praça das gargalhadas · Abertura",
+      "category": "cinema",
+      "genre": "comédia",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Praça das gargalhadas · Travessia",
+      "category": "cinema",
+      "genre": "comédia",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Praça das gargalhadas · Encontro",
+      "category": "cinema",
+      "genre": "comédia",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Praça das gargalhadas · Entardecer",
+      "category": "cinema",
+      "genre": "comédia",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Praça das gargalhadas · Horizonte",
+      "category": "cinema",
+      "genre": "comédia",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos detetives · Abertura",
+      "category": "cinema",
+      "genre": "crime",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos detetives · Travessia",
+      "category": "cinema",
+      "genre": "crime",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos detetives · Encontro",
+      "category": "cinema",
+      "genre": "crime",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos detetives · Entardecer",
+      "category": "cinema",
+      "genre": "crime",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Rua dos detetives · Horizonte",
+      "category": "cinema",
+      "genre": "crime",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Observatório da natureza · Abertura",
+      "category": "cinema",
+      "genre": "documentário",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Observatório da natureza · Travessia",
+      "category": "cinema",
+      "genre": "documentário",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Observatório da natureza · Encontro",
+      "category": "cinema",
+      "genre": "documentário",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Observatório da natureza · Entardecer",
+      "category": "cinema",
+      "genre": "documentário",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Observatório da natureza · Horizonte",
+      "category": "cinema",
+      "genre": "documentário",
+      "terrain": "alpine",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade das histórias · Abertura",
+      "category": "cinema",
+      "genre": "drama",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Cidade das histórias · Travessia",
+      "category": "cinema",
+      "genre": "drama",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          172,
+          52
+        ]
+      ]
+    },
+    {
+      "name": "Cidade das histórias · Encontro",
+      "category": "cinema",
+      "genre": "drama",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          252,
+          50
+        ]
+      ]
+    },
+    {
+      "name": "Cidade das histórias · Entardecer",
+      "category": "cinema",
+      "genre": "drama",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          68,
+          52
+        ]
+      ]
+    },
+    {
+      "name": "Cidade das histórias · Horizonte",
+      "category": "cinema",
+      "genre": "drama",
+      "terrain": "town",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          155,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "Castelo encantado · Abertura",
+      "category": "cinema",
+      "genre": "fantasia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Castelo encantado · Travessia",
+      "category": "cinema",
+      "genre": "fantasia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Castelo encantado · Encontro",
+      "category": "cinema",
+      "genre": "fantasia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Castelo encantado · Entardecer",
+      "category": "cinema",
+      "genre": "fantasia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Castelo encantado · Horizonte",
+      "category": "cinema",
+      "genre": "fantasia",
+      "terrain": "forest",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira espacial · Abertura",
+      "category": "cinema",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira espacial · Travessia",
+      "category": "cinema",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira espacial · Encontro",
+      "category": "cinema",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira espacial · Entardecer",
+      "category": "cinema",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira espacial · Horizonte",
+      "category": "cinema",
+      "genre": "ficção científica",
+      "terrain": "space",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Mansão assombrada · Abertura",
+      "category": "cinema",
+      "genre": "terror",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": null,
+      "chimneys": [
+        [
+          61,
+          23
+        ]
+      ]
+    },
+    {
+      "name": "Mansão assombrada · Travessia",
+      "category": "cinema",
+      "genre": "terror",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          277,
+          24
+        ]
+      ]
+    },
+    {
+      "name": "Mansão assombrada · Encontro",
+      "category": "cinema",
+      "genre": "terror",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          186,
+          35
+        ]
+      ]
+    },
+    {
+      "name": "Mansão assombrada · Entardecer",
+      "category": "cinema",
+      "genre": "terror",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Mansão assombrada · Horizonte",
+      "category": "cinema",
+      "genre": "terror",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          65,
+          35
+        ]
+      ]
+    },
+    {
+      "name": "Avenida musical · Abertura",
+      "category": "cinema",
+      "genre": "musical",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Avenida musical · Travessia",
+      "category": "cinema",
+      "genre": "musical",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Avenida musical · Encontro",
+      "category": "cinema",
+      "genre": "musical",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Avenida musical · Entardecer",
+      "category": "cinema",
+      "genre": "musical",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Avenida musical · Horizonte",
+      "category": "cinema",
+      "genre": "musical",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Segredo na neblina · Abertura",
+      "category": "cinema",
+      "genre": "mistério",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": null,
+      "chimneys": [
+        [
+          71,
+          27
+        ]
+      ]
+    },
+    {
+      "name": "Segredo na neblina · Travessia",
+      "category": "cinema",
+      "genre": "mistério",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          278,
+          33
+        ]
+      ]
+    },
+    {
+      "name": "Segredo na neblina · Encontro",
+      "category": "cinema",
+      "genre": "mistério",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": [
+        [
+          183,
+          31
+        ]
+      ]
+    },
+    {
+      "name": "Segredo na neblina · Entardecer",
+      "category": "cinema",
+      "genre": "mistério",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Segredo na neblina · Horizonte",
+      "category": "cinema",
+      "genre": "mistério",
+      "terrain": "swamp",
+      "water": true,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": [
+        [
+          76,
+          32
+        ]
+      ]
+    },
+    {
+      "name": "Encontro no parque · Abertura",
+      "category": "cinema",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Encontro no parque · Travessia",
+      "category": "cinema",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Encontro no parque · Encontro",
+      "category": "cinema",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Encontro no parque · Entardecer",
+      "category": "cinema",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Encontro no parque · Horizonte",
+      "category": "cinema",
+      "genre": "romance",
+      "terrain": "meadow",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Última testemunha · Abertura",
+      "category": "cinema",
+      "genre": "suspense",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Última testemunha · Travessia",
+      "category": "cinema",
+      "genre": "suspense",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Última testemunha · Encontro",
+      "category": "cinema",
+      "genre": "suspense",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Última testemunha · Entardecer",
+      "category": "cinema",
+      "genre": "suspense",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Última testemunha · Horizonte",
+      "category": "cinema",
+      "genre": "suspense",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira do oeste · Abertura",
+      "category": "cinema",
+      "genre": "faroeste",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira do oeste · Travessia",
+      "category": "cinema",
+      "genre": "faroeste",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira do oeste · Encontro",
+      "category": "cinema",
+      "genre": "faroeste",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira do oeste · Entardecer",
+      "category": "cinema",
+      "genre": "faroeste",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Fronteira do oeste · Horizonte",
+      "category": "cinema",
+      "genre": "faroeste",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Memórias da guerra · Abertura",
+      "category": "cinema",
+      "genre": "guerra",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Memórias da guerra · Travessia",
+      "category": "cinema",
+      "genre": "guerra",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Memórias da guerra · Encontro",
+      "category": "cinema",
+      "genre": "guerra",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Memórias da guerra · Entardecer",
+      "category": "cinema",
+      "genre": "guerra",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Memórias da guerra · Horizonte",
+      "category": "cinema",
+      "genre": "guerra",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Final do campeonato · Abertura",
+      "category": "cinema",
+      "genre": "esporte",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Final do campeonato · Travessia",
+      "category": "cinema",
+      "genre": "esporte",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Final do campeonato · Encontro",
+      "category": "cinema",
+      "genre": "esporte",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Final do campeonato · Entardecer",
+      "category": "cinema",
+      "genre": "esporte",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Final do campeonato · Horizonte",
+      "category": "cinema",
+      "genre": "esporte",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Colunas do tempo · Abertura",
+      "category": "cinema",
+      "genre": "histórico",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Colunas do tempo · Travessia",
+      "category": "cinema",
+      "genre": "histórico",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Colunas do tempo · Encontro",
+      "category": "cinema",
+      "genre": "histórico",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Colunas do tempo · Entardecer",
+      "category": "cinema",
+      "genre": "histórico",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Colunas do tempo · Horizonte",
+      "category": "cinema",
+      "genre": "histórico",
+      "terrain": "desert",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos super-heróis · Abertura",
+      "category": "cinema",
+      "genre": "super-heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos super-heróis · Travessia",
+      "category": "cinema",
+      "genre": "super-heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos super-heróis · Encontro",
+      "category": "cinema",
+      "genre": "super-heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos super-heróis · Entardecer",
+      "category": "cinema",
+      "genre": "super-heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Cidade dos super-heróis · Horizonte",
+      "category": "cinema",
+      "genre": "super-heróis",
+      "terrain": "city",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Depois da tempestade · Abertura",
+      "category": "cinema",
+      "genre": "catástrofe",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": null,
+      "chimneys": []
+    },
+    {
+      "name": "Depois da tempestade · Travessia",
+      "category": "cinema",
+      "genre": "catástrofe",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    },
+    {
+      "name": "Depois da tempestade · Encontro",
+      "category": "cinema",
+      "genre": "catástrofe",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Depois da tempestade · Entardecer",
+      "category": "cinema",
+      "genre": "catástrofe",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "fox",
+      "chimneys": []
+    },
+    {
+      "name": "Depois da tempestade · Horizonte",
+      "category": "cinema",
+      "genre": "catástrofe",
+      "terrain": "ruins",
+      "water": false,
+      "train": false,
+      "companion": "spirit",
+      "chimneys": []
+    }
+  ]
+}

@@ -3,6 +3,10 @@ package moe.twicestans.anigui.android.data
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 
 class AnimeDiscoveryTest {
     private val chihiro = DiscoveryAnime(
@@ -34,6 +38,54 @@ class AnimeDiscoveryTest {
         assertEquals(listOf("Sen to Chihiro no Kamikakushi", "Sen to Chihiro no"), queries)
         assertEquals(listOf("Animes/Letra S/Sen to Chihiro no"), hits)
         assertNull(animeFolder("Animes/Letra S"))
+    }
+
+    @Test fun recommendationKeepsAliasesForAcervoLookupAndFiltersAdultTitles() = runBlocking {
+        val api = AnimeDiscovery(OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK")
+                .body("""{"data":{"Media":{"recommendations":{"nodes":[
+                    {"mediaRecommendation":{"id":431,"isAdult":false,"title":{"romaji":"Howl no Ugoku Shiro","english":"Howl's Moving Castle"}}},
+                    {"mediaRecommendation":{"id":999,"isAdult":true,"title":{"romaji":"Filtered"}}}
+                ]}}}}""".toResponseBody()).build()
+        }.build())
+        val recommendation = api.editorial(199).recommendations.single()
+        assertEquals(431, recommendation.id)
+        val folder = "Animes/Letra H/Howl no Ugoku Shiro"
+        assertEquals(listOf(folder), findAnimeFolders(recommendation) { query ->
+            if (query == recommendation.romaji) listOf(SearchHit("Howl no Ugoku Shiro", folder, "directory"))
+            else emptyList()
+        })
+    }
+
+    @Test fun animeThemesOnlyShowsMatchingNonSpoilerOpeningAndEndingVideos() {
+        val fixture = org.json.JSONObject("""{"data":{"filterAnimeByExternalSite":[
+          {"title":{"romaji":"Sen to Chihiro no Kamikakushi"},"themes":[
+            {"type":"ED","entries":[{"nsfw":false,"spoiler":false,"videos":{"nodes":[
+              {"link":"https://v.animethemes.moe/SenToChihiroNoKamikakushi-ED1.webm","resolution":1038,"size":73412132,"audio":{"link":"https://a.animethemes.moe/SenToChihiroNoKamikakushi-ED1.ogg"}},
+              {"link":"https://v.animethemes.moe.evil.example/ED.webm","resolution":720,"size":1}
+            ]}}]},
+            {"type":"OP","entries":[{"nsfw":false,"spoiler":true,"videos":{"nodes":[
+              {"link":"https://v.animethemes.moe/OP1.webm","resolution":720,"size":100}
+            ]}}]}
+          ]}
+        ]}}""")
+        val clips = parseAnimeThemeClips(fixture, chihiro)
+        assertEquals("Encerramento 1", clips.single().label)
+        assertEquals("https://a.animethemes.moe/SenToChihiroNoKamikakushi-ED1.ogg", clips.single().audioUrl)
+        val untrusted = org.json.JSONObject(fixture.toString().replace(
+            "https://a.animethemes.moe/", "https://a.animethemes.moe.fake/"))
+        assertNull(parseAnimeThemeClips(untrusted, chihiro).single().audioUrl)
+        assertTrue(parseAnimeThemeClips(fixture, chihiro.copy(romaji = "Outro", english = null,
+            native = null, synonyms = emptyList())).isEmpty())
+    }
+
+    @Test fun supportsActualAniListPortraitPathsAndOnlyRecognizesYouTubeWatchUrls() {
+        assertTrue(isDiscoveryCharacter("https://s4.anilist.co/file/anilistcdn/character/large/b385-pKGCy3oYWxRa.png"))
+        assertTrue(isDiscoveryCharacter("https://s4.anilist.co/file/anilistcdn/staff/large/n95088-BHyqnkadBEqi.png"))
+        assertFalse(isDiscoveryCharacter("https://s4.anilist.co.other.example/file/anilistcdn/character/large/portrait.png"))
+        assertFalse(isDiscoveryCharacter("https://s4.anilist.co/file/anilistcdn/character/large/portrait.png?private=1"))
+        assertEquals("geFtxCSz8xI", moe.twicestans.lumetela.preview.youtubeVideoId("https://www.youtube.com/watch?v=geFtxCSz8xI"))
+        assertNull(moe.twicestans.lumetela.preview.youtubeVideoId("https://www.youtube.com.example/watch?v=geFtxCSz8xI"))
     }
 
     @Test fun distinguishesFilesFromFoldersAndKeepsPathsOutOfPublicLookups() {

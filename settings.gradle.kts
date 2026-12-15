@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "AniGUI-Android"
-include(":androidApp")
+include(":androidApp", ":tvApp")

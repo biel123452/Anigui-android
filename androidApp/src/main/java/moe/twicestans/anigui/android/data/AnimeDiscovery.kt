@@ -35,7 +35,11 @@ internal data class DiscoveryAnime(
     val format: String?,
     val year: Int?,
     val score: Int?,
-    val episodes: Int? = null
+    val episodes: Int? = null,
+    val banner: String? = null,
+    val studios: List<String> = emptyList(),
+    val genres: List<String> = emptyList(),
+    val duration: Int? = null
 ) {
     val title get() = english ?: romaji
     val aliases get() = listOfNotNull(romaji, english, native) + synonyms
@@ -117,6 +121,10 @@ internal suspend fun findAnimeFolders(
     return folders.take(5)
 }
 
+internal data class AnimeCast(val name: String, val image: String?, val voice: String?,
+    val description: String? = null, val voiceImage: String? = null)
+internal data class AnimeEditorial(val cast: List<AnimeCast>, val recommendations: List<DiscoveryAnime>)
+
 internal class AnimeDiscovery(private val client: OkHttpClient = publicAnimeClient) {
     private val lock = Mutex()
     private var lastRequestAt = 0L
@@ -137,6 +145,52 @@ internal class AnimeDiscovery(private val client: OkHttpClient = publicAnimeClie
         )
     }
 
+    suspend fun forFolder(title: String): DiscoveryAnime? =
+        search(title).singleOrNull { it.matchFolder(title) }
+
+    suspend fun editorial(id: Int): AnimeEditorial {
+        val query = """
+            query(${'$'}id: Int!) {
+              Media(id: ${'$'}id, type: ANIME) {
+                characters(perPage: 8, sort: [ROLE, FAVOURITES_DESC]) {
+                  edges { node { name { full } image { large } description(asHtml: false) } voiceActors(language: JAPANESE) { name { full } image { large } } }
+                }
+                recommendations(perPage: 8, sort: RATING_DESC) {
+                  nodes { mediaRecommendation { isAdult $fields } }
+                }
+              }
+            }
+        """.trimIndent()
+        val json = request(query, JSONObject().put("id", id))
+        val media = json.optJSONObject("data")?.optJSONObject("Media")
+            ?: throw IOException("O AniList não retornou os detalhes do anime.")
+        val edges = media.optJSONObject("characters")?.optJSONArray("edges") ?: JSONArray()
+        val cast = (0 until minOf(edges.length(), 8)).mapNotNull { index ->
+            val edge = edges.optJSONObject(index) ?: return@mapNotNull null
+            val node = edge.optJSONObject("node") ?: return@mapNotNull null
+            val name = node.optJSONObject("name")?.stringValue("full") ?: return@mapNotNull null
+            val voice = edge.optJSONArray("voiceActors")?.optJSONObject(0)
+            AnimeCast(name, node.optJSONObject("image")?.stringValue("large")?.takeIf(::isDiscoveryCharacter),
+                voice?.optJSONObject("name")?.stringValue("full"), node.stringValue("description")?.take(8000),
+                voice?.optJSONObject("image")?.stringValue("large")?.takeIf(::isDiscoveryCharacter))
+        }
+        val nodes = media.optJSONObject("recommendations")?.optJSONArray("nodes") ?: JSONArray()
+        val recommendations = JSONArray()
+        for (index in 0 until minOf(nodes.length(), 8)) {
+            val row = nodes.optJSONObject(index)?.optJSONObject("mediaRecommendation") ?: continue
+            if (!row.optBoolean("isAdult", true) && row.optInt("id") != id) recommendations.put(row)
+        }
+        return AnimeEditorial(cast, parseDiscovery(recommendations))
+    }
+
+    private suspend fun request(query: String, variables: JSONObject): JSONObject {
+        val body = JSONObject().put("query", query).put("variables", variables)
+        val request = Request.Builder().url("https://graphql.anilist.co")
+            .header("Accept", "application/json")
+            .post(body.toString().toRequestBody("application/json".toMediaType())).build()
+        return JSONObject(client.readPublic(request, 512 * 1024).toString(Charsets.UTF_8))
+    }
+
     private suspend fun get(key: String, query: String, variables: JSONObject, ttl: Long): List<DiscoveryAnime> =
         lock.withLock {
             val now = System.nanoTime() / 1_000_000
@@ -144,16 +198,12 @@ internal class AnimeDiscovery(private val client: OkHttpClient = publicAnimeClie
             if (previous != null && now - previous.first < ttl) return@withLock previous.second
             delay((900 - (now - lastRequestAt)).coerceAtLeast(0))
             lastRequestAt = System.nanoTime() / 1_000_000
-            val body = JSONObject().put("query", query).put("variables", variables)
-            val request = Request.Builder().url("https://graphql.anilist.co")
-                .header("Accept", "application/json")
-                .post(body.toString().toRequestBody("application/json".toMediaType())).build()
             try {
-                val json = JSONObject(client.readPublic(request, 512 * 1024).toString(Charsets.UTF_8))
+                val json = request(query, variables)
                 val data = json.optJSONObject("data")?.optJSONObject("Page")?.optJSONArray("media")
                     ?: throw IOException("O AniList não retornou resultados desta vez.")
                 val results = parseDiscovery(data)
-                if (cache.size >= 48) cache.remove(cache.keys.first())
+                if (cache.size >= 128) cache.remove(cache.keys.first())
                 cache[key] = (System.nanoTime() / 1_000_000) to results
                 results
             } catch (e: CancellationException) {
@@ -165,7 +215,7 @@ internal class AnimeDiscovery(private val client: OkHttpClient = publicAnimeClie
 
     private companion object {
         const val fields = "id idMal title { romaji english native } synonyms description(asHtml: false) " +
-            "coverImage { large medium } trailer { id site } format seasonYear averageScore episodes"
+            "coverImage { extraLarge large medium } bannerImage trailer { id site } format seasonYear averageScore episodes duration genres studios(isMain: true) { nodes { name } }"
     }
 }
 
@@ -185,16 +235,37 @@ internal fun parseDiscovery(data: JSONArray): List<DiscoveryAnime> = (0 until da
         id, row.optInt("idMal").takeIf { it > 0 }, romaji, titles.stringValue("english"), titles.stringValue("native"),
         (0 until minOf(50, synonyms.length())).mapNotNull { idx -> synonyms.optString(idx).takeIf { !synonyms.isNull(idx) } },
         row.stringValue("description")?.take(8000),
-        (cover?.stringValue("large") ?: cover?.stringValue("medium"))?.takeIf(::isDiscoveryCover),
+        listOf("extraLarge", "large", "medium").firstNotNullOfOrNull { cover?.stringValue(it)?.takeIf(::isDiscoveryCover) },
         yt?.let { "https://www.youtube.com/watch?v=$it" }, row.stringValue("format"),
         row.optInt("seasonYear").takeIf { it > 0 }, row.optInt("averageScore").takeIf { it in 1..100 },
-        row.optInt("episodes").takeIf { it in 1..MaxTrackedEpisode }
+        row.optInt("episodes").takeIf { it in 1..MaxTrackedEpisode },
+        row.stringValue("bannerImage")?.takeIf(::isDiscoveryBanner),
+        row.optJSONObject("studios")?.optJSONArray("nodes")?.let { studios ->
+            (0 until minOf(4, studios.length())).mapNotNull { studios.optJSONObject(it)?.stringValue("name") }
+        }.orEmpty(),
+        row.optJSONArray("genres")?.let { genres ->
+            (0 until minOf(6, genres.length())).mapNotNull { genres.optString(it).takeIf(String::isNotBlank) }
+        }.orEmpty(),
+        row.optInt("duration").takeIf { it > 0 }
     )
 }.distinctBy { it.id }
 
 internal fun isDiscoveryCover(text: String): Boolean = text.toHttpUrlOrNull()?.let {
     it.isHttps && it.port == 443 && it.username.isEmpty() && it.password.isEmpty() &&
         it.host in setOf("s4.anilist.co", "s3.anilist.co") && it.encodedPath.startsWith("/file/anilistcdn/media/anime/")
+} == true
+
+internal fun isDiscoveryCharacter(text: String): Boolean = text.toHttpUrlOrNull()?.let {
+    it.isHttps && it.port == 443 && it.username.isEmpty() && it.password.isEmpty() &&
+        it.host in setOf("s4.anilist.co", "s3.anilist.co") &&
+        it.query == null && it.fragment == null &&
+        Regex("/file/anilistcdn/(?:character|staff)/(?:large|medium)/[A-Za-z0-9._-]+").matches(it.encodedPath)
+} == true
+
+internal fun isDiscoveryBanner(text: String): Boolean = text.toHttpUrlOrNull()?.let {
+    it.isHttps && it.port == 443 && it.username.isEmpty() && it.password.isEmpty() &&
+        it.host in setOf("s4.anilist.co", "s3.anilist.co") &&
+        it.encodedPath.startsWith("/file/anilistcdn/media/anime/banner/")
 } == true
 
 internal val publicAnimeClient = OkHttpClient.Builder()

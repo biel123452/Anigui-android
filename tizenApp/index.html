@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>LumeTela TV</title>
+  <link rel="stylesheet" href="launcher.css">
+  <script defer src="launcher.js"></script>
+</head>
+<body>
+  <main>
+    <header><img src="icon.png" alt="" width="58" height="58"><strong>LumeTela TV</strong><span>SAMSUNG</span></header>
+    <section class="setup" aria-labelledby="setup-title">
+      <div>
+        <p class="eyebrow">ESTÚDIO DE TV</p>
+        <h1 id="setup-title">Conectar ao celular</h1>
+        <p>Abra o Estúdio de TV no LumeTela do celular, toque em <b>Ativar site da TV</b> e digite o endereço exibido.</p>
+        <form id="connect">
+          <label for="address">Endereço do Estúdio</label>
+          <div class="entry">
+            <input id="address" type="text" inputmode="decimal" maxlength="40" placeholder="192.168.1.23" autocomplete="off" spellcheck="false" aria-describedby="feedback">
+            <button id="open" type="submit">Abrir Estúdio</button>
+          </div>
+          <p id="feedback" role="alert"></p>
+        </form>
+      </div>
+      <aside>
+        <p class="eyebrow">CONTROLE REMOTO</p>
+        <h2>Feito para assistir</h2>
+        <dl><dt>OK</dt><dd>Pausar e retomar</dd><dt>← / →</dt><dd>Voltar ou avançar 10 s</dd><dt>Voltar</dt><dd>Sair da tela cheia</dd></dl>
+        <p>Conecte a TV e o celular à mesma rede Wi-Fi.</p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

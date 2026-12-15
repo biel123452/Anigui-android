@@ -7,7 +7,10 @@ import android.graphics.BitmapFactory
 import android.text.Html
 import android.util.LruCache
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -18,6 +21,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -29,6 +33,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import moe.twicestans.anigui.android.data.*
 import okhttp3.Request
+import moe.twicestans.lumetela.preview.Clip
+import moe.twicestans.lumetela.preview.openClip
+import moe.twicestans.lumetela.preview.youtubeVideoId
 
 private val posters = object : LruCache<String, Bitmap>(12 * 1024 * 1024) {
     override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
@@ -38,36 +45,45 @@ private val posters = object : LruCache<String, Bitmap>(12 * 1024 * 1024) {
 private fun AnimePoster(anime: DiscoveryAnime, modifier: Modifier = Modifier) = CoverArt(anime.cover, modifier)
 
 @Composable
-internal fun CoverArt(url: String?, modifier: Modifier = Modifier) {
-    val image by produceState<Bitmap?>(null, url) {
-        value = url?.let(posters::get)
-        if (value != null || url == null || !isDiscoveryCover(url)) return@produceState
-        try {
-            val bytes = publicAnimeClient.readPublic(Request.Builder().url(url).build(), 2 * 1024 * 1024)
-            val decoded = withContext(Dispatchers.Default) {
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-                val width = bounds.outWidth
-                val height = bounds.outHeight
-                if (width !in 1..8000 || height !in 1..8000) null else {
-                    var sample = 1
-                    while (maxOf(width, height) / sample > 720) sample *= 2
-                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size,
-                        BitmapFactory.Options().apply { inSampleSize = sample })
-                }
-            }
-            if (decoded != null) posters.put(url, decoded)
-            value = decoded
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) { /* The title remains usable without its poster. */ }
+internal fun CoverArt(url: String?, modifier: Modifier = Modifier, highResolution: Boolean = false,
+    fallbackUrl: String? = null, scale: ContentScale = ContentScale.Crop) {
+    val image by produceState<Bitmap?>(null, url, highResolution, fallbackUrl) {
+        value = null
+        for (candidate in listOfNotNull(url, fallbackUrl).distinct()) {
+            value = loadCover(candidate, highResolution)
+            if (value != null) break
+        }
     }
     Box(modifier.clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHigh),
         contentAlignment = Alignment.Center) {
         val bitmap = image
-        if (bitmap != null) Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        else Text("ANI", color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Black)
+        if (bitmap != null) Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = scale)
+        else if (!highResolution) Text("ANI", color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Black)
     }
+}
+
+private suspend fun loadCover(url: String, highResolution: Boolean): Bitmap? {
+    if (!(isDiscoveryCharacter(url) || isDiscoveryCover(url) || isCinemetaPoster(url) || isCinemetaBackground(url) || isDiscoveryBanner(url))) return null
+    val key = "$highResolution:$url"
+    posters.get(key)?.let { return it }
+    return try {
+        val bytes = publicAnimeClient.readPublic(Request.Builder().url(url).build(), 4 * 1024 * 1024)
+        val decoded = withContext(Dispatchers.Default) {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            val width = bounds.outWidth
+            val height = bounds.outHeight
+            if (width !in 1..8000 || height !in 1..8000) null else {
+                val limit = if (highResolution) 1600 else 450
+                var sample = 1
+                while (maxOf(width, height) / sample > limit) sample *= 2
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
+            }
+        }
+        decoded?.also { posters.put(key, it) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) { null }
 }
 
 internal data class AnimeFiles(
@@ -99,7 +115,8 @@ internal fun DiscoveryShelf(
         }
         if (entries.isNotEmpty()) LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(entries, key = { it.id }) { anime ->
-                Card(onClick = { onOpen(anime) }, modifier = Modifier.width(132.dp),
+                val interaction = remember { MutableInteractionSource() }
+                Card(onClick = { onOpen(anime) }, modifier = Modifier.width(132.dp).lumePress(interaction), interactionSource = interaction,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                     AnimePoster(anime, Modifier.fillMaxWidth().height(174.dp))
                     Column(Modifier.padding(9.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -139,7 +156,8 @@ internal fun DiscoverySearchScreen(
         }
         if (entries.isNotEmpty()) item { Text("Fichas de anime", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
         items(entries, key = { "anime:${it.id}" }) { anime ->
-            Card(onClick = { onOpen(anime) }, modifier = Modifier.fillMaxWidth()) {
+            val interaction = remember { MutableInteractionSource() }
+            Card(onClick = { onOpen(anime) }, modifier = Modifier.fillMaxWidth().lumePress(interaction), interactionSource = interaction) {
                 Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     AnimePoster(anime, Modifier.size(62.dp, 84.dp))
@@ -156,7 +174,8 @@ internal fun DiscoverySearchScreen(
         }
         if (hits.isNotEmpty()) item { Text("Resultados do Acervo", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
         items(hits, key = { "file:${it.path}" }) { hit ->
-            Card(onClick = { onHit(hit) }, modifier = Modifier.fillMaxWidth()) {
+            val interaction = remember { MutableInteractionSource() }
+            Card(onClick = { onHit(hit) }, modifier = Modifier.fillMaxWidth().lumePress(interaction), interactionSource = interaction) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(hit.name, fontWeight = FontWeight.SemiBold)
                     Text(hit.path.replace("/", " › "), maxLines = 2, overflow = TextOverflow.Ellipsis,
@@ -175,32 +194,136 @@ internal fun AnimeOverview(
     anime: DiscoveryAnime, title: String = anime.titleForPortuguese(), short: Boolean = false,
     onLink: (String) -> Unit, onDetails: (() -> Unit)? = null
 ) {
+    val context = LocalContext.current
+    var expanded by remember(anime.id, short) { mutableStateOf(!short) }
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                AnimePoster(anime, Modifier.size(82.dp, 114.dp))
+                AnimePoster(anime, Modifier.size(91.dp, 132.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("FICHA DO ANIME", style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold)
                     Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     if (title != anime.romaji) Text(anime.romaji, style = MaterialTheme.typography.bodySmall)
-                    Text(listOfNotNull(formatLabel(anime.format), anime.year?.toString(), anime.score?.let { "★ $it%" })
-                        .joinToString(" · "), style = MaterialTheme.typography.labelMedium)
+                    anime.score?.let { score ->
+                        Text("★ " + String.format(java.util.Locale.forLanguageTag("pt-BR"), "%.1f / 10", score / 10.0) + " · AniList",
+                            style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                    Text(listOfNotNull(formatLabel(anime.format), anime.year?.toString(), anime.duration?.let { "$it min" },
+                        anime.episodes?.takeIf { it > 1 }?.let { "$it episódios" }).joinToString(" · "),
+                        style = MaterialTheme.typography.labelMedium)
+                    if (anime.studios.isNotEmpty()) Text(anime.studios.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
                 }
             }
+            if (anime.genres.isNotEmpty()) Text(anime.genres.joinToString(" · "),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
             val synopsis = remember(anime.description) {
                 anime.description?.let { Html.fromHtml(it, Html.FROM_HTML_MODE_LEGACY).toString().trim() }
                     ?.takeIf(String::isNotBlank)
             }
             if (synopsis != null) {
                 Text("Sinopse · AniList", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-                Text(synopsis, maxLines = if (short) 4 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
+                Text(synopsis, maxLines = if (expanded) Int.MAX_VALUE else 4, overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (short) TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Recolher sinopse" else "Ler sinopse completa") }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                anime.trailer?.let { url -> FilledTonalButton(onClick = { onLink(url) }) { Text("▶  Trailer") } }
+                anime.trailer?.let(::youtubeVideoId)?.let { id ->
+                    FilledTonalButton(onClick = { openClip(context, Clip.Trailer("Trailer", id)) }) { Text("▶  Trailer") }
+                }
                 anime.malUrl?.let { url -> TextButton(onClick = { onLink(url) }) { Text("MyAnimeList") } }
                 onDetails?.let { TextButton(onClick = it) { Text("Ver ficha") } }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AnimeThemeVideos(anime: DiscoveryAnime) {
+    val context = LocalContext.current
+    var clips by remember(anime.id) { mutableStateOf<List<AnimeThemeClip>?>(null) }
+    LaunchedEffect(anime.id) {
+        clips = try { AnimeThemesApi().clips(anime) }
+        catch (e: CancellationException) { throw e }
+        catch (_: Exception) { emptyList() }
+    }
+    if (clips.isNullOrEmpty()) return
+    Card {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Aberturas e encerramentos", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("AnimeThemes", style = MaterialTheme.typography.labelMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                clips.orEmpty().forEach { clip ->
+                    FilledTonalButton(onClick = { openClip(context, Clip.Direct(clip.label, clip.url, clip.audioUrl)) }) { Text("▶ ${clip.label}") }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AnimeEditorialSections(anime: DiscoveryAnime, discovery: AnimeDiscovery, onRecommendation: (DiscoveryAnime) -> Unit) {
+    var editorial by remember(anime.id) { mutableStateOf<AnimeEditorial?>(null) }
+    var failed by remember(anime.id) { mutableStateOf(false) }
+    var attempts by remember(anime.id) { mutableIntStateOf(0) }
+    var castOpen by remember(anime.id) { mutableStateOf(false) }
+    LaunchedEffect(anime.id, attempts) {
+        failed = false
+        try { editorial = discovery.editorial(anime.id) }
+        catch (e: CancellationException) { throw e }
+        catch (_: Exception) { failed = true }
+    }
+    var selectedCast by remember(anime.id) { mutableStateOf<AnimeCast?>(null) }
+    selectedCast?.let { cast ->
+        AlertDialog(onDismissRequest = { selectedCast = null }, title = { Text(cast.name) }, text = {
+            Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                CoverArt(cast.image, Modifier.size(104.dp, 128.dp))
+                cast.voice?.let { voice ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        cast.voiceImage?.let { CoverArt(it, Modifier.size(54.dp, 66.dp)) }
+                        Column {
+                            Text("Voz original · japonês", style = MaterialTheme.typography.labelMedium)
+                            Text(voice, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+                Text(cast.description?.let { Html.fromHtml(it, Html.FROM_HTML_MODE_LEGACY).toString().trim() }
+                    ?.takeIf { it.isNotBlank() } ?: "O AniList não informou uma descrição.")
+            }
+        }, confirmButton = { TextButton(onClick = { selectedCast = null }) { Text("Fechar") } })
+    }
+    val sections = editorial
+    if (sections == null && !failed) return
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (failed) TextButton(onClick = { attempts++ }) { Text("Tentar carregar elenco e recomendações") }
+            if (!sections?.recommendations.isNullOrEmpty()) {
+                Text("Recomendações", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("Toque em um título para abrir no Acervo.", style = MaterialTheme.typography.bodySmall)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(sections!!.recommendations, key = { it.id }) { item ->
+                        Card(onClick = { onRecommendation(item) }, modifier = Modifier.width(112.dp)) {
+                            AnimePoster(item, Modifier.fillMaxWidth().aspectRatio(0.72f))
+                            Text(item.titleForPortuguese(), Modifier.padding(8.dp), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                }
+            }
+            if (!sections?.cast.isNullOrEmpty()) {
+                TextButton(onClick = { castOpen = !castOpen }) { Text(if (castOpen) "Recolher elenco" else "Personagens e vozes") }
+                if (castOpen) LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(sections!!.cast) { cast ->
+                        Card(onClick = { selectedCast = cast }, modifier = Modifier.width(100.dp)) {
+                            CoverArt(cast.image, Modifier.fillMaxWidth().aspectRatio(0.85f))
+                            Column(Modifier.padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(cast.name, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
+                                cast.voice?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall) }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -216,6 +339,7 @@ internal fun AnimeDetailDialog(
         text = {
             LazyColumn(Modifier.heightIn(max = 540.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item { AnimeOverview(anime, title, onLink = onLink) }
+                item { AnimeThemeVideos(anime) }
                 item {
                     if (saved == null) Button(onClick = onSave) { Text("+  Quero assistir") }
                     else FilledTonalButton(onClick = { onManage(saved) }) { Text("${saved.status.label} · Editar progresso") }

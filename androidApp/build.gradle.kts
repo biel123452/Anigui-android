@@ -1,8 +1,20 @@
+import java.security.KeyStore
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// Updates to the installed 2.3.0 preview must keep both its package and certificate.
+val expectedPreviewCertificate = "646cc873073be96319060a6fda4ca9ebcfaa35de60e5edeaef4031488cce9258"
+val previewKeyPath = providers.environmentVariable("LUMETELA_UPDATE_KEYSTORE")
+    .orElse(providers.environmentVariable("WORKSPACE_ROOT").map { "$it/.lumetela-signing/tv23.keystore" })
+val previewKeyFile = previewKeyPath.orNull?.let { file(it) }
+val previewStorePassword = providers.environmentVariable("LUMETELA_UPDATE_STORE_PASSWORD").orElse("android")
+val previewKeyPassword = providers.environmentVariable("LUMETELA_UPDATE_KEY_PASSWORD").orElse("android")
+val previewAlias = providers.environmentVariable("LUMETELA_UPDATE_KEY_ALIAS").orElse("androiddebugkey")
 
 android {
     namespace = "moe.twicestans.anigui.android"
@@ -12,8 +24,8 @@ android {
         applicationId = "moe.twicestans.anigui.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 13
-        versionName = "1.6.0"
+        versionCode = 60
+        versionName = "3.29.1"
     }
 
     splits {
@@ -22,6 +34,15 @@ android {
             reset()
             include("arm64-v8a", "x86_64", "armeabi-v7a", "x86")
             isUniversalApk = false
+        }
+    }
+
+    signingConfigs {
+        create("lumetelaUpdate") {
+            storeFile = previewKeyFile
+            storePassword = previewStorePassword.get()
+            keyPassword = previewKeyPassword.get()
+            keyAlias = previewAlias.get()
         }
     }
 
@@ -41,8 +62,8 @@ android {
         create("preview") {
             initWith(getByName("release"))
             matchingFallbacks += listOf("release")
-            signingConfig = signingConfigs.getByName("debug")
-            applicationIdSuffix = ".debug"
+            signingConfig = signingConfigs.getByName("lumetelaUpdate")
+            applicationIdSuffix = ".tv23"
             versionNameSuffix = "-preview"
         }
     }
@@ -53,9 +74,26 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+    sourceSets.getByName("main").java.srcDir(rootProject.file("shared/preview"))
     packaging {
         resources.excludes += setOf("META-INF/AL2.0", "META-INF/LGPL2.1")
         jniLibs.useLegacyPackaging = true
+    }
+}
+
+tasks.matching { it.name == "validateSigningPreview" }.configureEach {
+    // Revalidate on every preview build, even when the signing file changed outside Gradle.
+    outputs.upToDateWhen { false }
+    doFirst {
+        val key = previewKeyFile?.takeIf { it.isFile }
+            ?: error("Configure LUMETELA_UPDATE_KEYSTORE com a chave da versão 2.3.0. Não gere outra para essa edição.")
+        val certificate = KeyStore.getInstance(key, previewStorePassword.get().toCharArray())
+            .getCertificate(previewAlias.get()) ?: error("A chave da edição de atualização não foi encontrada.")
+        val fingerprint = MessageDigest.getInstance("SHA-256").digest(certificate.encoded)
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        check(fingerprint == expectedPreviewCertificate) {
+            "A chave não corresponde à versão instalada. Use a chave de assinatura da versão 2.3.0."
+        }
     }
 }
 
@@ -77,5 +115,6 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-hls:$media3Version")
     implementation("dev.ffmpegkit-maintained:ffmpeg-kit-video:8.1.9")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250107")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
